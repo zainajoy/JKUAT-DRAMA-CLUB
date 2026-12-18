@@ -1,0 +1,153 @@
+
+{% extends "main.html" %}
+
+{% block content %}
+
+<section class="delete-event-page">
+    <div class="delete-event-card">
+
+        <div class="warning-icon">
+            <i class="bi bi-exclamation-triangle"></i>
+        </div>
+
+        <span class="eyebrow">EVENT MANAGEMENT</span>
+
+        <h1>Delete Event?</h1>
+
+        <p class="warning-message">
+            You are about to permanently delete this event:
+        </p>
+
+        <div class="event-preview">
+            <h2>{{ event.title }}</h2>
+            <p>{{ event.date|date:"d F Y" }}</p>
+            <p>{{ event.location }}</p>
+        </div>
+
+        <p class="delete-notice">
+            This action cannot be undone. The event and its associated
+            information will be removed from the system.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="delete-actions">
+                <a href="{% url 'readALLevent' %}" class="cancel-delete">
+                    Keep Event
+                </a>
+
+                <button type="submit" class="confirm-delete">
+                    Yes, Delete Event
+                </button>
+            </div>
+        </form>
+
+    </div>
+</section>
+
+<style>
+.delete-event-page {
+    min-height: 65vh;
+    display: grid;
+    place-items: center;
+    padding: 50px 20px;
+    color: #f4eee5;
+}
+
+.delete-event-card {
+    width: 100%;
+    max-width: 570px;
+    padding: 45px;
+    text-align: center;
+    background: #211e1a;
+    border: 1px solid #514536;
+}
+
+.warning-icon {
+    font-size: 43px;
+    color: #d69b68;
+    margin-bottom: 20px;
+}
+
+.eyebrow {
+    color: #c6a15b;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.delete-event-card h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+    margin: 12px 0;
+}
+
+.warning-message,
+.delete-notice {
+    color: #aaa29a;
+    line-height: 1.7;
+}
+
+.event-preview {
+    padding: 22px;
+    margin: 25px 0;
+    background: #171411;
+    border: 1px solid #393128;
+}
+
+.event-preview h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    color: #e9d6b1;
+}
+
+.event-preview p {
+    color: #aaa29a;
+    margin: 5px 0;
+}
+
+.delete-notice {
+    font-size: 13px;
+}
+
+.delete-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.delete-actions a,
+.delete-actions button {
+    padding: 13px 19px;
+    text-decoration: none;
+    border: none;
+    border-radius: 3px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cancel-delete {
+    background: #393128;
+    color: #f4eee5;
+}
+
+.confirm-delete {
+    background: #963e3e;
+    color: white;
+}
+
+.confirm-delete:hover {
+    background: #b94d4d;
+}
+
+@media(max-width: 500px) {
+    .delete-event-card {
+        padding: 25px 18px;
+    }
+}
+</style>
+
+{% endblock %}

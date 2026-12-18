@@ -1,0 +1,99 @@
+
+{% extends 'main.html' %}
+
+{% block title %}Application Submitted | JKUAT Drama Club{% endblock %}
+
+{% block extra_css %}
+<style>
+    .submitted-page {
+        min-height: 75vh;
+        background: #f7f3ed;
+        display: flex;
+        align-items: center;
+        padding: 70px 0;
+    }
+
+    .submitted-card {
+        background: white;
+        border: 1px solid #e8dfd3;
+        border-radius: 15px;
+        padding: 55px 35px;
+        max-width: 650px;
+        margin: auto;
+        text-align: center;
+        box-shadow: 0 12px 35px rgba(40, 25, 15, 0.07);
+    }
+
+    .success-icon {
+        width: 85px;
+        height: 85px;
+        border-radius: 50%;
+        background: #f4ead7;
+        color: #98702e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        margin: 0 auto 25px;
+    }
+
+    .submitted-card h1 {
+        font-family: 'Cormorant Garamond', serif;
+        color: #3a211b;
+        font-size: 2.7rem;
+        font-weight: 700;
+    }
+
+    .dashboard-button {
+        display: inline-block;
+        background: #7b292c;
+        color: white;
+        text-decoration: none;
+        padding: 13px 28px;
+        border-radius: 7px;
+        margin-top: 20px;
+        font-weight: 600;
+    }
+
+    .dashboard-button:hover {
+        background: #572023;
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="submitted-page">
+    <div class="container">
+        <div class="submitted-card">
+
+            <div class="success-icon">
+                <i class="bi bi-check-lg"></i>
+            </div>
+
+            <p class="text-uppercase fw-semibold mb-2"
+               style="letter-spacing: 3px; color: #a47b36;">
+                Application Received
+            </p>
+
+            <h1>Thank You for Applying!</h1>
+
+            <p class="text-muted mt-3">
+                Your membership application has been successfully submitted.
+                The JKUAT Drama Club committee will review your details.
+            </p>
+
+            <p class="text-muted">
+                You can return to your dashboard to check your account
+                and access other club information.
+            </p>
+
+            <a href="{% url 'dashboard' %}" class="dashboard-button">
+                Return to Dashboard
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

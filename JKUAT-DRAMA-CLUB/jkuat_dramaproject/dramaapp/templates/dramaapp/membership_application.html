@@ -1,0 +1,156 @@
+
+{% extends 'main.html' %}
+
+{% block title %}Membership Application | JKUAT Drama Club{% endblock %}
+
+{% block extra_css %}
+<style>
+    .membership-page {
+        background: #f7f3ed;
+        min-height: 85vh;
+        padding: 70px 0;
+    }
+
+    .membership-heading {
+        font-family: 'Cormorant Garamond', serif;
+        color: #3a211b;
+        font-size: 2.8rem;
+        font-weight: 700;
+    }
+
+    .membership-card {
+        background: #fff;
+        border: 1px solid #e8dfd3;
+        border-radius: 14px;
+        padding: 35px;
+        box-shadow: 0 12px 35px rgba(40, 25, 15, 0.07);
+    }
+
+    .membership-card label {
+        color: #3a211b;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .membership-card input,
+    .membership-card select,
+    .membership-card textarea {
+        border: 1px solid #d9cbbb;
+        border-radius: 7px;
+        padding: 12px;
+    }
+
+    .membership-card input:focus,
+    .membership-card select:focus,
+    .membership-card textarea:focus {
+        border-color: #a47b36;
+        box-shadow: 0 0 0 0.2rem rgba(164, 123, 54, 0.15);
+    }
+
+    .membership-submit {
+        background: #7b292c;
+        color: white;
+        border: none;
+        padding: 13px 28px;
+        border-radius: 7px;
+        font-weight: 600;
+    }
+
+    .membership-submit:hover {
+        background: #572023;
+        color: white;
+    }
+
+    .membership-note {
+        background: #f8f1e5;
+        border-left: 4px solid #a47b36;
+        padding: 15px;
+        border-radius: 5px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="membership-page">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="text-uppercase fw-semibold mb-2"
+               style="letter-spacing: 3px; color: #a47b36;">
+                Become Part of Our Story
+            </p>
+
+            <h1 class="membership-heading">Membership Application</h1>
+
+            <p class="text-muted mx-auto" style="max-width: 650px;">
+                Join a creative community built around theatre, film,
+                storytelling and artistic expression.
+            </p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="membership-card">
+
+                    <div class="membership-note mb-4">
+                        <strong>Before you apply</strong>
+                        <p class="mb-0 mt-1">
+                            Membership applications are reviewed by the
+                            JKUAT Drama Club committee. Submitting this form
+                            does not automatically make you a member.
+                        </p>
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        {% for field in form %}
+                            <div class="mb-3">
+                                <label for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.help_text %}
+                                    <small class="form-text text-muted">
+                                        {{ field.help_text }}
+                                    </small>
+                                {% endif %}
+
+                                {% for error in field.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {{ error }}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+
+                        <div class="d-flex flex-column flex-sm-row
+                                    justify-content-between align-items-sm-center
+                                    gap-3 mt-4">
+
+                            <a href="{% url 'dashboard' %}"
+                               class="text-decoration-none text-muted">
+                                <i class="bi bi-arrow-left"></i>
+                                Back to dashboard
+                            </a>
+
+                            <button type="submit" class="membership-submit">
+                                Submit Application
+                                <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

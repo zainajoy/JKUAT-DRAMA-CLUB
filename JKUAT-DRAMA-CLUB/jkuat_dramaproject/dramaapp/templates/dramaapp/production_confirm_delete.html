@@ -1,0 +1,170 @@
+
+{% extends "main.html" %}
+
+{% block title %}Delete Production | JKUAT Drama Club{% endblock %}
+
+{% block content %}
+
+<style>
+    .pd-page {
+        min-height: 80vh;
+        background: #171413;
+        color: #f4eee4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 55px 20px;
+    }
+
+    .pd-card {
+        width: 100%;
+        max-width: 570px;
+        background: #251f1c;
+        border: 1px solid #60413a;
+        padding: 42px;
+        text-align: center;
+    }
+
+    .pd-icon {
+        width: 65px;
+        height: 65px;
+        border: 1px solid #a75d54;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 23px;
+        color: #e19b91;
+        font-size: 27px;
+    }
+
+    .pd-eyebrow {
+        color: #c5a36a;
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        font-weight: 700;
+    }
+
+    .pd-card h1 {
+        font-family: Georgia, serif;
+        font-size: 34px;
+        font-weight: 400;
+        margin: 12px 0;
+    }
+
+    .pd-card p {
+        color: #bdb0a4;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .pd-production {
+        background: #191614;
+        border: 1px solid #493a30;
+        padding: 18px;
+        margin: 25px 0;
+    }
+
+    .pd-production strong {
+        display: block;
+        font-family: Georgia, serif;
+        font-size: 23px;
+        color: #e4c48e;
+        font-weight: 400;
+    }
+
+    .pd-production span {
+        display: block;
+        color: #a99b8d;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .pd-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 27px;
+    }
+
+    .pd-btn {
+        padding: 12px 21px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+    }
+
+    .pd-cancel {
+        background: transparent;
+        border-color: #857363;
+        color: #e6d9ca;
+    }
+
+    .pd-cancel:hover {
+        background: #3a302a;
+        color: white;
+    }
+
+    .pd-delete {
+        background: #873f3b;
+        color: white;
+        border-color: #873f3b;
+    }
+
+    .pd-delete:hover {
+        background: #a84f49;
+        color: white;
+    }
+
+    @media(max-width: 576px) {
+        .pd-card {
+            padding: 28px 20px;
+        }
+    }
+</style>
+
+<div class="pd-page">
+    <div class="pd-card">
+
+        <div class="pd-icon">!</div>
+
+        <div class="pd-eyebrow">Production Management</div>
+
+        <h1>Remove Production?</h1>
+
+        <p>
+            You are about to permanently delete this production from the club's
+            records. This action cannot be undone.
+        </p>
+
+        <div class="pd-production">
+            <strong>{{ production.title }}</strong>
+            <span>{{ production.category }}</span>
+        </div>
+
+        <p>
+            Please make sure this is the correct production before continuing.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="pd-actions">
+                <a href="{% url 'manage_productions' %}" class="pd-btn pd-cancel">
+                    Keep Production
+                </a>
+
+                <button type="submit" class="pd-btn pd-delete">
+                    Yes, Delete Production
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

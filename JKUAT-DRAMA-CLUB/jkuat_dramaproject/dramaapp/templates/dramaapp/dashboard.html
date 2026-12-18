@@ -1,94 +1,428 @@
-{% extends "main.html" %}
-{% load static %}
 
-{% block title %}Drama Club Dashboard{% endblock %}
+{% extends "main.html" %}
+
+{% block title %}Dashboard | JKUAT Drama Club{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-
-    <!-- Welcome & Membership Status -->
-    <div class="row mb-4">
-        <div class="col-md-8">
-            <div class="alert alert-success rounded-4 p-4 shadow-lg">
-                <h4 class="mb-2">Welcome, {{ member.name }}!</h4>
-                <p class="mb-0">Member since {{ member.member_since }}.</p>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card shadow-lg rounded-4 p-3 text-center">
-                <h5>Membership Status</h5>
-                {% if member.membership_paid %}
-                    <span class="badge bg-success p-2">Paid</span>
-                {% else %}
-                    <span class="badge bg-danger p-2">Unpaid</span>
-                    <a href="{% url 'mpesapayment' %}" class="btn btn-primary btn-sm mt-2">Pay Registration Fee</a>
-                {% endif %}
-            </div>
-        </div>
-    </div>
-
-    <!-- Profile & Gallery -->
-    <div class="row mb-4">
-
-        
-        <!-- Gallery (now included from gallery.html) -->
-        <div class="col-md-8 mb-3">
-            <div class="card shadow-lg rounded-4 p-3">
-                <h5 class="mb-4"><i class="bi bi-camera-video"></i> Gallery Preview</h5>
-
-        
-                <a href="{% url 'gallery' %}" class="btn btn-outline-secondary btn-sm mb-3">View Full Gallery</a>
-
-            </div>
-        </div>
-
-    </div>
-
-    <!-- Upcoming Events -->
-    <div class="card shadow-lg rounded-4 p-3 mb-4">
-        <h5 class="mb-3"><i class="bi bi-calendar-event"></i> Upcoming Events</h5>
-        <ul class="list-group list-group-flush">
-            {% for event in upcoming_events %}
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                {{ event.title }}
-                <span class="badge bg-primary rounded-pill">{{ event.date }}</span>
-            </li>
-            {% endfor %}
-        </ul>
-    </div>
-
-    <!-- Club Contacts -->
-    <div class="card shadow-lg rounded-4 p-3">
-        <h5 class="mb-3"><i class="bi bi-telephone-fill"></i> Club Contacts</h5>
-        <p><strong>Email:</strong> {{ contacts.email }}</p>
-        <p><strong>Phone:</strong> {{ contacts.phone }}</p>
-        <p><strong>Address:</strong> {{ contacts.address }}</p>
-    </div>
-
-</div>
 
 <style>
-    body {
-        background-image: url("https://media.istockphoto.com/id/1939705374/photo/red-armchairs.jpg?s=612x612&w=0&k=20&c=si4F8fXW7IaL62KHdhF1kI6hH85RzwZkpGMbTuC3H6s=");
-        background-size: cover;
-        background-attachment: fixed;
-        background-position: center;
-        background-repeat: no-repeat;
+    .dashboard-wrapper {
+        min-height: 85vh;
+        background: #f7f4f0;
+        padding: 45px 0 70px;
     }
 
-    .card:hover {
-        transform: scale(1.02);
-        transition: 0.3s;
+    .dashboard-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 20px;
     }
 
-    .gallery-img {
-        transition: transform 0.3s;
+    .dashboard-hero {
+        background: linear-gradient(120deg, #321019, #641d30);
+        color: #fff;
+        padding: 38px;
+        border-radius: 18px;
+        margin-bottom: 30px;
+        box-shadow: 0 12px 30px rgba(40, 10, 20, 0.15);
     }
-    .gallery-img:hover {
-        transform: scale(1.05);
+
+    .dashboard-hero h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(26px, 4vw, 38px);
+        margin-bottom: 10px;
+    }
+
+    .dashboard-hero p {
+        color: #eadde0;
+        margin-bottom: 0;
+    }
+
+    .dashboard-label {
+        color: #9a7130;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+
+    .dashboard-section-title {
+        color: #421522;
+        font-family: Georgia, serif;
+        font-size: 25px;
+        margin: 35px 0 18px;
+    }
+
+    .dashboard-card {
+        display: block;
+        height: 100%;
+        background: #fff;
+        padding: 25px;
+        border-radius: 15px;
+        border: 1px solid #eee6df;
+        text-decoration: none;
+        color: #321019;
+        transition: 0.25s ease;
+        box-shadow: 0 5px 18px rgba(30, 15, 10, 0.04);
+    }
+
+    .dashboard-card:hover {
+        border-color: #b18a45;
+        box-shadow: 0 12px 25px rgba(30, 15, 10, 0.10);
+        color: #641d30;
+    }
+
+    .dashboard-icon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f4e9e6;
+        border-radius: 12px;
+        color: #751f37;
+        font-size: 23px;
+        margin-bottom: 18px;
+    }
+
+    .dashboard-card h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-card p {
+        font-size: 14px;
+        color: #777;
+        margin-bottom: 0;
+        line-height: 1.6;
+    }
+
+    .dashboard-stat {
+        background: white;
+        border: 1px solid #eee6df;
+        border-radius: 14px;
+        padding: 22px;
+        height: 100%;
+    }
+
+    .dashboard-stat span {
+        color: #777;
+        font-size: 13px;
+    }
+
+    .dashboard-stat h2 {
+        color: #641d30;
+        font-size: 30px;
+        font-weight: 700;
+        margin: 8px 0 0;
+    }
+
+    .dashboard-event {
+        background: white;
+        border: 1px solid #eee6df;
+        border-radius: 12px;
+        padding: 17px 20px;
+        margin-bottom: 12px;
+    }
+
+    .dashboard-event h4 {
+        font-size: 16px;
+        color: #421522;
+        margin-bottom: 5px;
+    }
+
+    .dashboard-event p {
+        font-size: 13px;
+        color: #777;
+        margin: 0;
+    }
+
+    .dashboard-btn {
+        display: inline-block;
+        background: #b18a45;
+        color: white;
+        padding: 11px 20px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .dashboard-btn:hover {
+        background: #947039;
+        color: white;
+    }
+
+    .dashboard-btn-outline {
+        display: inline-block;
+        border: 1px solid #b18a45;
+        color: #f4d79e;
+        padding: 10px 18px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .dashboard-btn-outline:hover {
+        background: #b18a45;
+        color: white;
+    }
+
+    .dashboard-empty {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        color: #777;
+        border: 1px solid #eee6df;
+    }
+
+    @media (max-width: 576px) {
+        .dashboard-hero {
+            padding: 26px 22px;
+        }
+
+        .dashboard-section-title {
+            font-size: 22px;
+        }
     }
 </style>
 
-{% endblock %}
+<div class="dashboard-wrapper">
+    <div class="dashboard-container">
 
+        {% if request.user.is_staff %}
+
+            <!-- COMMITTEE DASHBOARD -->
+
+            <div class="dashboard-hero">
+                <div class="dashboard-label" style="color: #e8c987;">
+                    JKUAT Drama Club
+                </div>
+
+                <h1>Committee Dashboard</h1>
+
+                <p>
+                    Welcome, {{ request.user.get_full_name|default:request.user.username }}.
+                    Manage the club's activities from one place.
+                </p>
+
+                <div class="mt-4 d-flex flex-wrap gap-2">
+                    <a href="{% url 'event' %}" class="dashboard-btn-outline">
+                        View Public Website
+                    </a>
+
+                    <a href="{% url 'logout' %}" class="dashboard-btn-outline">
+                        Sign Out
+                    </a>
+                </div>
+            </div>
+
+            <!-- STATISTICS -->
+
+            <div class="row g-3">
+                <div class="col-6 col-lg-3">
+                    <div class="dashboard-stat">
+                        <span>Total Members</span>
+                        <h2>{{ total_members }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="dashboard-stat">
+                        <span>Total Events</span>
+                        <h2>{{ total_events }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="dashboard-stat">
+                        <span>Published Events</span>
+                        <h2>{{ published_events }}</h2>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="dashboard-stat">
+                        <span>Total Productions</span>
+                        <h2>{{ total_productions }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MANAGEMENT SHORTCUTS -->
+
+            <h2 class="dashboard-section-title">
+                Club Management
+            </h2>
+
+            <div class="row g-3">
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'readALLmember' %}" class="dashboard-card">
+                        <div class="dashboard-icon">♟</div>
+                        <h3>Member Management</h3>
+                        <p>View, register, update and manage club members.</p>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'createmember' %}" class="dashboard-card">
+                        <div class="dashboard-icon">＋</div>
+                        <h3>Add a Member</h3>
+                        <p>Register a new member in the club directory.</p>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'readALLevent' %}" class="dashboard-card">
+                        <div class="dashboard-icon">▦</div>
+                        <h3>Event Management</h3>
+                        <p>Create, publish, edit and manage club events.</p>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'createevent' %}" class="dashboard-card">
+                        <div class="dashboard-icon">＋</div>
+                        <h3>Create an Event</h3>
+                        <p>Add a new event to the club calendar.</p>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'manage_productions' %}" class="dashboard-card">
+                        <div class="dashboard-icon">▶</div>
+                        <h3>Production Management</h3>
+                        <p>Manage performances, videos, posters and productions.</p>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'productions' %}" class="dashboard-card">
+                        <div class="dashboard-icon">✦</div>
+                        <h3>View Public Productions</h3>
+                        <p>See how published productions appear to visitors.</p>
+                    </a>
+                </div>
+
+            </div>
+
+            <h2 class="dashboard-section-title">
+                Upcoming Events
+            </h2>
+
+            {% for event in upcoming_events %}
+                <div class="dashboard-event">
+                    <h4>{{ event.title }}</h4>
+                    <p>
+                        {{ event.date }}
+                        {% if event.start_time %}
+                            · {{ event.start_time }}
+                        {% endif %}
+                        · {{ event.location }}
+                    </p>
+                </div>
+            {% empty %}
+                <div class="dashboard-empty">
+                    No upcoming published events at the moment.
+                </div>
+            {% endfor %}
+
+        {% else %}
+
+            <!-- ORDINARY MEMBER DASHBOARD -->
+
+            <div class="dashboard-hero">
+                <div class="dashboard-label" style="color: #e8c987;">
+                    JKUAT Drama Club
+                </div>
+
+                <h1>Welcome, {{ request.user.get_full_name|default:request.user.username }}!</h1>
+
+                <p>
+                    Your Drama Club space. Explore performances,
+                    discover events and stay connected.
+                </p>
+
+                <div class="mt-4 d-flex flex-wrap gap-2">
+                    <a href="{% url 'event' %}" class="dashboard-btn">
+                        Explore Events
+                    </a>
+
+                    <a href="{% url 'logout' %}" class="dashboard-btn-outline">
+                        Sign Out
+                    </a>
+                </div>
+            </div>
+
+            <h2 class="dashboard-section-title">
+                Explore the Club
+            </h2>
+
+            <div class="row g-3">
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'productions' %}" class="dashboard-card">
+                        <div class="dashboard-icon">▶</div>
+                        <h3>Our Productions</h3>
+                        <p>Discover our performances and creative work.</p>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'event' %}" class="dashboard-card">
+                        <div class="dashboard-icon">▦</div>
+                        <h3>Events & Auditions</h3>
+                        <p>Find upcoming events and opportunities to participate.</p>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'gallery' %}" class="dashboard-card">
+                        <div class="dashboard-icon">▧</div>
+                        <h3>Gallery</h3>
+                        <p>Explore memories and moments from the club.</p>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a href="{% url 'contacts' %}" class="dashboard-card">
+                        <div class="dashboard-icon">☎</div>
+                        <h3>Contact the Club</h3>
+                        <p>Get in touch with the JKUAT Drama Club team.</p>
+                    </a>
+                </div>
+
+            </div>
+
+            <h2 class="dashboard-section-title">
+                Upcoming Events
+            </h2>
+
+            {% for event in upcoming_events %}
+                <div class="dashboard-event">
+                    <h4>{{ event.title }}</h4>
+                    <p>
+                        {{ event.date }}
+                        {% if event.start_time %}
+                            · {{ event.start_time }}
+                        {% endif %}
+                        · {{ event.location }}
+                    </p>
+                </div>
+            {% empty %}
+                <div class="dashboard-empty">
+                    There are no upcoming published events right now.
+                    Please check again soon.
+                </div>
+            {% endfor %}
+
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,758 @@
+/* =========================================
+   JKUAT DRAMA CLUB
+   COMPLETE WEBSITE DESIGN SYSTEM
+   STABLE CINEMATIC DESIGN
+   ========================================= */
+
+:root {
+    --stage-black: #111111;
+    --deep-black: #080808;
+    --heritage-gold: #B69A57;
+    --light-gold: #D8BF83;
+    --theatre-red: #8E1727;
+    --warm-ivory: #F5F0E8;
+    --muted-ivory: #C9C0B2;
+    --surface-dark: #1B1A18;
+    --border-gold: rgba(182, 154, 87, 0.3);
+
+    --heading-font: 'Cormorant Garamond', Georgia, serif;
+    --body-font: 'DM Sans', sans-serif;
+}
+
+/* =========================================
+   1. GLOBAL STYLES
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--stage-black);
+    color: var(--warm-ivory);
+    font-family: var(--body-font);
+    line-height: 1.7;
+}
+
+a {
+    color: var(--heritage-gold);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+a:hover {
+    color: var(--light-gold);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--heading-font);
+    color: var(--warm-ivory);
+    font-weight: 600;
+}
+
+/* =========================================
+   2. TYPOGRAPHY
+   ========================================= */
+
+.section-title {
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    color: var(--heritage-gold);
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    color: var(--muted-ivory);
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 3rem;
+}
+
+.section-eyebrow {
+    display: block;
+    color: var(--heritage-gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+/* =========================================
+   3. NAVIGATION
+   ========================================= */
+
+.site-navbar {
+    background: rgba(8, 8, 8, 0.97);
+    border-bottom: 1px solid var(--border-gold);
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(12px);
+}
+
+.brand-name {
+    font-family: var(--heading-font);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--heritage-gold);
+    letter-spacing: 1px;
+}
+
+.brand-name:hover {
+    color: var(--light-gold);
+}
+
+.site-navbar .nav-link {
+    color: var(--warm-ivory);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0 7px;
+    transition: color 0.25s ease;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link.active {
+    color: var(--heritage-gold);
+}
+
+.navbar-toggler {
+    border: 1px solid var(--heritage-gold);
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* =========================================
+   4. BUTTONS
+   ========================================= */
+
+.btn-gold,
+.btn-outline-gold {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 3px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.btn-gold {
+    background: var(--heritage-gold);
+    color: var(--deep-black);
+    border: 1px solid var(--heritage-gold);
+}
+
+.btn-gold:hover {
+    background: var(--light-gold);
+    border-color: var(--light-gold);
+    color: var(--deep-black);
+}
+
+.btn-outline-gold {
+    background: transparent;
+    color: var(--heritage-gold);
+    border: 1px solid var(--heritage-gold);
+}
+
+.btn-outline-gold:hover {
+    background: var(--heritage-gold);
+    border-color: var(--heritage-gold);
+    color: var(--deep-black);
+}
+
+/* =========================================
+   5. GENERAL SECTIONS
+   ========================================= */
+
+.site-section {
+    padding: 90px 0;
+}
+
+.dark-section {
+    background: var(--deep-black);
+}
+
+.gold-divider {
+    width: 70px;
+    height: 3px;
+    background: var(--heritage-gold);
+    margin: 20px auto;
+}
+
+/* =========================================
+   6. CARDS
+   ========================================= */
+
+.theatre-card {
+    height: 100%;
+    padding: 28px;
+    background: var(--surface-dark);
+    border: 1px solid var(--border-gold);
+    border-radius: 5px;
+    transition: border-color 0.25s ease;
+}
+
+.theatre-card:hover {
+    border-color: var(--heritage-gold);
+}
+
+/* =========================================
+   7. FORMS
+   ========================================= */
+
+.form-control,
+.form-select {
+    background: #201F1D;
+    color: var(--warm-ivory);
+    border: 1px solid var(--border-gold);
+    border-radius: 3px;
+    padding: 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: #201F1D;
+    color: var(--warm-ivory);
+    border-color: var(--heritage-gold);
+    box-shadow: 0 0 0 0.2rem rgba(182, 154, 87, 0.15);
+}
+
+.form-control::placeholder {
+    color: #9B9285;
+}
+
+/* =========================================
+   8. FOOTER
+   ========================================= */
+
+.site-footer {
+    background: var(--deep-black);
+    border-top: 1px solid var(--border-gold);
+    padding: 45px 20px;
+    color: var(--muted-ivory);
+}
+
+.site-footer p:first-child {
+    color: var(--heritage-gold);
+    font-family: var(--heading-font);
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+.site-footer span {
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   9. HOMEPAGE HERO
+   ========================================= */
+
+.hero-section {
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 80% 45%,
+            rgba(142, 23, 39, 0.30),
+            transparent 45%
+        ),
+        linear-gradient(
+            110deg,
+            #080808 15%,
+            #171310 65%,
+            #241015 100%
+        );
+}
+
+.hero-section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 8%;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(
+        transparent,
+        rgba(182, 154, 87, 0.5),
+        transparent
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    padding: 100px 0 130px;
+}
+
+.hero-eyebrow {
+    display: block;
+    color: var(--heritage-gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.hero-content h1 {
+    font-size: clamp(4rem, 9vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+}
+
+.hero-content h1 span,
+.display-heading span,
+.join-section h2 span {
+    color: var(--heritage-gold);
+    font-style: italic;
+}
+
+.hero-content p {
+    max-width: 590px;
+    color: var(--muted-ivory);
+    font-size: 1.05rem;
+    margin: 28px 0 35px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-caption {
+    position: absolute;
+    bottom: 35px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--muted-ivory);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+}
+
+.caption-line {
+    height: 1px;
+    width: 35px;
+    background: var(--heritage-gold);
+}
+
+/* =========================================
+   10. HOMEPAGE INTRODUCTION
+   ========================================= */
+
+.display-heading {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    margin: 15px 0 25px;
+}
+
+.intro-text {
+    color: var(--muted-ivory);
+    margin-bottom: 18px;
+}
+
+.text-gold-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--heritage-gold);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.text-gold-link:hover {
+    color: var(--light-gold);
+}
+
+.intro-art {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    border: 1px solid var(--border-gold);
+    background:
+        radial-gradient(
+            circle,
+            rgba(142, 23, 39, 0.35),
+            transparent 65%
+        ),
+        linear-gradient(145deg, #29201b, #100d0c);
+}
+
+.intro-art-inner {
+    width: 100%;
+    min-height: 350px;
+    border: 1px solid rgba(182, 154, 87, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+.intro-art-inner i {
+    font-size: 8rem;
+    color: var(--heritage-gold);
+}
+
+.intro-art-inner span {
+    color: var(--muted-ivory);
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+}
+
+/* =========================================
+   11. HOMEPAGE ACTIVITIES
+   ========================================= */
+
+.activity-card {
+    padding: 40px 30px;
+}
+
+.activity-icon {
+    display: inline-block;
+    color: var(--heritage-gold);
+    font-size: 2.8rem;
+    margin-bottom: 25px;
+}
+
+.activity-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.activity-card p {
+    color: var(--muted-ivory);
+    margin-bottom: 0;
+}
+
+/* =========================================
+   12. HOMEPAGE JOIN SECTION
+   ========================================= */
+
+.join-section {
+    padding: 110px 20px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(142, 23, 39, 0.25),
+            transparent 65%
+        ),
+        #15110f;
+    border-top: 1px solid var(--border-gold);
+    border-bottom: 1px solid var(--border-gold);
+}
+
+.join-section h2 {
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    margin-bottom: 25px;
+}
+
+.join-section p {
+    color: var(--muted-ivory);
+    max-width: 600px;
+    margin: 0 auto 35px;
+}
+
+/* =========================================
+   13. PRODUCTION DETAIL PAGE
+   ========================================= */
+
+.production-detail-page {
+    background: #171413;
+    color: #f4eee5;
+    min-height: 80vh;
+    padding-bottom: 80px;
+}
+
+.production-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #c5a46d;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.25s ease;
+}
+
+.production-back-link:hover {
+    color: #ffffff;
+}
+
+.production-detail-poster {
+    width: 100%;
+    height: 580px;
+    overflow: hidden;
+    background: #211c19;
+    border: 1px solid rgba(197, 164, 109, 0.25);
+}
+
+.production-detail-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.production-detail-placeholder {
+    min-height: 580px;
+    background: linear-gradient(145deg, #30211f, #171413);
+    border: 1px solid rgba(197, 164, 109, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: #c5a46d;
+}
+
+.production-detail-placeholder i {
+    font-size: 80px;
+}
+
+.production-detail-placeholder span {
+    letter-spacing: 5px;
+    font-size: 13px;
+}
+
+.production-detail-information {
+    padding: 20px 0;
+}
+
+.production-detail-category {
+    display: inline-block;
+    color: #c5a46d;
+    border: 1px solid rgba(197, 164, 109, 0.5);
+    padding: 8px 15px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.production-detail-information h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(40px, 5vw, 65px);
+    font-weight: 600;
+    line-height: 1.05;
+    color: #f5eee5;
+    margin-bottom: 22px;
+}
+
+.production-detail-date {
+    color: #b9aaa0;
+    font-size: 14px;
+}
+
+.production-detail-date i {
+    color: #c5a46d;
+    margin-right: 8px;
+}
+
+.production-detail-divider {
+    width: 65px;
+    height: 2px;
+    background: #a77b43;
+    margin: 30px 0;
+}
+
+.production-detail-information h5 {
+    color: #c5a46d;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.production-detail-description {
+    color: #c9beb5;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.production-video-button {
+    margin-top: 25px;
+    background: #a77b43;
+    color: #171413;
+    border: 1px solid #a77b43;
+    border-radius: 0;
+    padding: 13px 23px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    font-weight: 600;
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.production-video-button:hover {
+    background: #d2b47d;
+    border-color: #d2b47d;
+    color: #171413;
+}
+
+.related-productions {
+    border-top: 1px solid rgba(197, 164, 109, 0.2);
+}
+
+.related-productions .section-heading span {
+    color: #c5a46d;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.related-productions .section-heading h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 40px;
+    color: #f4eee5;
+    margin-top: 10px;
+}
+
+.related-production-card {
+    display: block;
+    height: 100%;
+    background: #211c19;
+    text-decoration: none;
+    border: 1px solid rgba(197, 164, 109, 0.15);
+    transition: border-color 0.25s ease;
+}
+
+.related-production-card:hover {
+    border-color: #a77b43;
+}
+
+.related-production-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+.related-production-placeholder {
+    width: 100%;
+    height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #30211f;
+    color: #c5a46d;
+    font-size: 55px;
+}
+
+.related-production-info {
+    padding: 22px;
+}
+
+.related-production-info span {
+    color: #c5a46d;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.related-production-info h4 {
+    color: #f4eee5;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+/* =========================================
+   14. RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .site-section {
+        padding: 60px 0;
+    }
+
+    .site-navbar .nav-link {
+        padding: 10px 0;
+    }
+
+    .hero-section {
+        min-height: 620px;
+    }
+
+    .hero-content {
+        padding: 90px 10px 120px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(3.5rem, 14vw, 5rem);
+    }
+
+    .hero-caption {
+        left: 10px;
+        gap: 8px;
+        font-size: 0.55rem;
+    }
+
+    .caption-line {
+        width: 18px;
+    }
+
+    .intro-art {
+        min-height: 320px;
+    }
+
+    .intro-art-inner {
+        min-height: 270px;
+    }
+
+    .intro-art-inner i {
+        font-size: 6rem;
+    }
+
+    .join-section {
+        padding: 80px 15px;
+    }
+
+    .production-detail-poster,
+    .production-detail-placeholder {
+        height: 400px;
+        min-height: 400px;
+    }
+
+    .production-detail-information h1 {
+        font-size: 42px;
+    }
+
+    .related-productions .section-heading h2 {
+        font-size: 32px;
+    }
+}
+
+/* =========================================
+   END OF STYLESHEET
+   ========================================= */

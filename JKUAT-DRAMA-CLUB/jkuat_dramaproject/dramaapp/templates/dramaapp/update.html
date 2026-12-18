@@ -1,15 +1,217 @@
+
 {% extends "main.html" %}
+
 {% block content %}
 
-<div class="container mt-4">
-    <h2>Update Member</h2>
+<style>
+    .update-page {
+        background: #f7f5f0;
+        min-height: 100vh;
+        padding: 55px 0;
+    }
 
-    <form method="POST" enctype="multipart/form-data">
-        {% csrf_token %}
-        {{ form.as_p }}
+    .update-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+    }
 
-        <button type="submit" class="btn btn-success">Save Changes</button>
-    </form>
+    .update-header {
+        background: linear-gradient(120deg, #171313, #3b171e);
+        color: white;
+        padding: 35px;
+        border-bottom: 4px solid #c6a04a;
+    }
+
+    .update-header h1 {
+        font-family: Georgia, serif;
+        font-weight: bold;
+        font-size: 30px;
+    }
+
+    .gold-text {
+        color: #d5b15e;
+    }
+
+    .update-body {
+        padding: 35px;
+    }
+
+    .update-body label {
+        display: block;
+        font-weight: 600;
+        color: #403336;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .update-body input:not([type="checkbox"]),
+    .update-body select,
+    .update-body textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #dedbd5;
+        border-radius: 8px;
+        background: white;
+    }
+
+    .update-body input:focus,
+    .update-body select:focus,
+    .update-body textarea:focus {
+        outline: none;
+        border-color: #c6a04a;
+        box-shadow: 0 0 0 3px rgba(198,160,74,0.15);
+    }
+
+    .update-body input[type="file"] {
+        background: #fcfaf5;
+    }
+
+    .update-body ul.errorlist {
+        color: #b42318;
+        font-size: 13px;
+    }
+
+    .section-title {
+        color: #391820;
+        font-family: Georgia, serif;
+        font-weight: bold;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #eee5d5;
+        margin: 25px 0;
+    }
+
+    .btn-gold {
+        background: #c6a04a;
+        color: #211719;
+        border: none;
+        border-radius: 7px;
+        padding: 12px 25px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .btn-gold:hover {
+        background: #ad8737;
+        color: white;
+    }
+
+    .btn-cancel {
+        border: 1px solid #ccc;
+        color: #555;
+        background: white;
+        border-radius: 7px;
+        padding: 12px 25px;
+        text-decoration: none;
+    }
+
+    .btn-cancel:hover {
+        background: #f2f0ec;
+        color: #333;
+    }
+
+    @media (max-width: 576px) {
+        .update-body {
+            padding: 22px;
+        }
+
+        .update-header {
+            padding: 25px;
+        }
+    }
+</style>
+
+<div class="update-page">
+    <div class="container">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-8">
+
+                <div class="update-card">
+
+                    <div class="update-header">
+                        <p class="gold-text text-uppercase fw-bold small">
+                            JKUAT Drama Club Administration
+                        </p>
+
+                        <h1>Update Member Details</h1>
+
+                        <p class="mb-0 text-light">
+                            Editing the records of
+                            <strong>{{ member.name }}</strong>
+                        </p>
+                    </div>
+
+                    <div class="update-body">
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <h5 class="section-title">
+                            <span class="gold-text">01.</span>
+                            Member Information
+                        </h5>
+
+                        <form method="POST" enctype="multipart/form-data">
+                            {% csrf_token %}
+
+                            {% for field in form %}
+                                <div class="mb-3">
+
+                                    <label for="{{ field.id_for_label }}">
+                                        {{ field.label }}
+
+                                        {% if field.field.required %}
+                                            <span class="text-danger">*</span>
+                                        {% endif %}
+                                    </label>
+
+                                    {{ field }}
+
+                                    {% if field.help_text %}
+                                        <small class="text-muted d-block mt-1">
+                                            {{ field.help_text }}
+                                        </small>
+                                    {% endif %}
+
+                                    {% for error in field.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {{ error }}
+                                        </div>
+                                    {% endfor %}
+
+                                </div>
+                            {% endfor %}
+
+                            <div class="d-flex flex-wrap gap-3 mt-4 pt-4 border-top">
+
+                                <button type="submit" class="btn-gold">
+                                    Save Changes
+                                </button>
+
+                                <a href="{% url 'readALLmember' %}"
+                                   class="btn-cancel">
+                                    Cancel
+                                </a>
+
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+
+                <p class="text-center text-muted small mt-4">
+                    JKUAT Drama Club · Since 2020
+                </p>
+
+            </div>
+        </div>
+
+    </div>
 </div>
 
 {% endblock %}

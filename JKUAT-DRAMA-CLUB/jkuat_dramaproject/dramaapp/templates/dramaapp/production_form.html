@@ -1,0 +1,289 @@
+
+{% extends "main.html" %}
+
+{% block title %}{{ page_title }} | JKUAT Drama Club{% endblock %}
+
+{% block content %}
+
+<style>
+    .pf-page {
+        background: #171413;
+        color: #f4eee4;
+        min-height: 85vh;
+        padding: 38px 0 65px;
+    }
+
+    .pf-heading {
+        margin-bottom: 27px;
+    }
+
+    .pf-eyebrow {
+        color: #c5a36a;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+    }
+
+    .pf-heading h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(32px, 4vw, 45px);
+        font-weight: 400;
+        margin: 8px 0;
+    }
+
+    .pf-heading p {
+        color: #bcb0a4;
+        font-size: 14px;
+    }
+
+    .pf-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 290px;
+        gap: 24px;
+        align-items: start;
+    }
+
+    .pf-panel {
+        background: #251f1c;
+        border: 1px solid #40332b;
+        padding: 28px;
+    }
+
+    .pf-panel h2 {
+        font-family: Georgia, serif;
+        font-size: 24px;
+        font-weight: 400;
+        margin-bottom: 5px;
+    }
+
+    .pf-panel-intro {
+        color: #aa9c8e;
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .pf-form p {
+        margin-bottom: 19px;
+    }
+
+    .pf-form label {
+        display: block;
+        color: #e3d7c8;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: .4px;
+        margin-bottom: 8px;
+    }
+
+    .pf-form input:not([type="checkbox"]),
+    .pf-form textarea,
+    .pf-form select {
+        width: 100%;
+        background: #191614;
+        border: 1px solid #514238;
+        border-radius: 0;
+        color: #f4eee4;
+        padding: 12px 14px;
+        outline: none;
+        font-size: 14px;
+    }
+
+    .pf-form input:focus,
+    .pf-form textarea:focus,
+    .pf-form select:focus {
+        border-color: #c5a36a;
+        box-shadow: 0 0 0 2px rgba(197,163,106,.12);
+    }
+
+    .pf-form textarea {
+        min-height: 130px;
+        resize: vertical;
+    }
+
+    .pf-form input[type="checkbox"] {
+        accent-color: #bd9b60;
+        width: 17px;
+        height: 17px;
+        margin-right: 8px;
+        vertical-align: middle;
+    }
+
+    .pf-form .helptext {
+        display: block;
+        color: #998b7e;
+        font-size: 11px;
+        margin-top: 6px;
+    }
+
+    .pf-form .errorlist {
+        color: #f1a39c;
+        font-size: 12px;
+        padding-left: 18px;
+        margin-top: 6px;
+    }
+
+    .pf-form .nonfield-errors {
+        color: #f1a39c;
+        margin-bottom: 15px;
+    }
+
+    .pf-submit {
+        background: #bd9b60;
+        border: 1px solid #bd9b60;
+        color: #171413;
+        padding: 13px 24px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .pf-submit:hover {
+        background: #e0c18a;
+    }
+
+    .pf-cancel {
+        color: #c6b8a8;
+        text-decoration: none;
+        font-size: 13px;
+        margin-left: 15px;
+    }
+
+    .pf-cancel:hover {
+        color: #fff;
+    }
+
+    .pf-side {
+        background: #211a19;
+        border: 1px solid #49342f;
+        padding: 23px;
+    }
+
+    .pf-side h3 {
+        font-family: Georgia, serif;
+        font-size: 22px;
+        font-weight: 400;
+        color: #e4c48e;
+        margin-bottom: 15px;
+    }
+
+    .pf-side p,
+    .pf-side li {
+        color: #bcb0a4;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .pf-side ul {
+        padding-left: 18px;
+        margin-bottom: 0;
+    }
+
+    .pf-back {
+        display: inline-block;
+        color: #c5a36a;
+        text-decoration: none;
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    .pf-back:hover {
+        color: #f0d7a8;
+    }
+
+    @media(max-width: 767px) {
+        .pf-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .pf-panel {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="pf-page">
+    <div class="container">
+
+        <a href="{% url 'manage_productions' %}" class="pf-back">
+            ← Back to Production Management
+        </a>
+
+        <div class="pf-heading">
+            <div class="pf-eyebrow">JKUAT Drama Club / Production Studio</div>
+            <h1>{{ page_title }}</h1>
+            <p>Give every production the details and presentation it deserves.</p>
+        </div>
+
+        <div class="pf-layout">
+
+            <section class="pf-panel">
+                <h2>Production Details</h2>
+                <p class="pf-panel-intro">
+                    Complete the information below to create or update a production.
+                </p>
+
+                <form method="POST" enctype="multipart/form-data" class="pf-form">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="nonfield-errors">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    {% for field in form %}
+                        <div>
+                            <p>
+                                {{ field.label_tag }}
+                                {{ field }}
+
+                                {% if field.help_text %}
+                                    <span class="helptext">{{ field.help_text }}</span>
+                                {% endif %}
+
+                                {{ field.errors }}
+                            </p>
+                        </div>
+                    {% endfor %}
+
+                    <div class="mt-4">
+                        <button type="submit" class="pf-submit">
+                            Save Production
+                        </button>
+
+                        <a href="{% url 'manage_productions' %}" class="pf-cancel">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </section>
+
+            <aside class="pf-side">
+                <h3>Behind the Scenes</h3>
+                <p>
+                    A production page is part of the club's public creative portfolio.
+                    Make sure the information is accurate before publishing.
+                </p>
+
+                <hr style="border-color:#59463a;">
+
+                <p style="color:#d5b77e; font-weight:600;">
+                    Before publishing
+                </p>
+
+                <ul>
+                    <li>Use the official production title.</li>
+                    <li>Write a clear and engaging description.</li>
+                    <li>Upload a suitable production poster.</li>
+                    <li>Choose the correct production category.</li>
+                    <li>Check the performance date.</li>
+                    <li>Publish only when the information is ready.</li>
+                </ul>
+            </aside>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

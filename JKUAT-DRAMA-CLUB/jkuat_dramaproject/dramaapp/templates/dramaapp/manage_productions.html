@@ -1,0 +1,339 @@
+
+{% extends "main.html" %}
+
+{% block title %}Production Management | JKUAT Drama Club{% endblock %}
+
+{% block content %}
+
+<style>
+    .pm-page {
+        background: #171413;
+        color: #f4eee4;
+        min-height: 85vh;
+        padding-bottom: 55px;
+    }
+
+    .pm-hero {
+        background: linear-gradient(110deg, #211514, #321c20 65%, #211714);
+        border-bottom: 1px solid #80613a;
+        padding: 38px 0 32px;
+    }
+
+    .pm-eyebrow {
+        color: #c5a36a;
+        letter-spacing: 3px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .pm-hero h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(32px, 4vw, 48px);
+        font-weight: 400;
+        margin: 9px 0;
+    }
+
+    .pm-hero p {
+        color: #c8bdb1;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .pm-add {
+        display: inline-block;
+        background: #bd9b60;
+        color: #171413;
+        padding: 13px 21px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+    .pm-add:hover {
+        background: #e0c18a;
+        color: #171413;
+    }
+
+    .pm-content {
+        padding-top: 27px;
+    }
+
+    .pm-section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .pm-section-heading h2 {
+        font-family: Georgia, serif;
+        font-weight: 400;
+        font-size: 27px;
+        margin: 5px 0 0;
+    }
+
+    .pm-count {
+        color: #c5a36a;
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .pm-card {
+        height: 100%;
+        background: #251f1c;
+        border: 1px solid #40332b;
+        transition: transform .25s, border-color .25s;
+        overflow: hidden;
+    }
+
+    .pm-card:hover {
+        border-color: #b28c51;
+    }
+
+    .pm-poster {
+        height: 230px;
+        width: 100%;
+        object-fit: cover;
+        display: block;
+        background: #302522;
+    }
+
+    .pm-placeholder {
+        height: 230px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, #3b2023, #1b1715);
+        color: #c5a36a;
+        font-family: Georgia, serif;
+        font-size: 24px;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .pm-card-body {
+        padding: 19px;
+    }
+
+    .pm-category {
+        color: #c5a36a;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .pm-card h3 {
+        font-family: Georgia, serif;
+        font-size: 24px;
+        font-weight: 400;
+        color: #f5eee4;
+        margin: 11px 0 7px;
+    }
+
+    .pm-date {
+        color: #a99b8d;
+        font-size: 12px;
+    }
+
+    .pm-description {
+        color: #c4b9ae;
+        font-size: 13px;
+        line-height: 1.7;
+        min-height: 44px;
+        margin: 13px 0;
+    }
+
+    .pm-status {
+        display: inline-block;
+        padding: 5px 9px;
+        font-size: 9px;
+        letter-spacing: 1px;
+        font-weight: 700;
+    }
+
+    .pm-published {
+        background: #20392c;
+        color: #a7d4b2;
+    }
+
+    .pm-draft {
+        background: #40352b;
+        color: #d8c29e;
+    }
+
+    .pm-actions {
+        display: flex;
+        gap: 9px;
+        border-top: 1px solid #40332b;
+        padding-top: 14px;
+        margin-top: 15px;
+    }
+
+    .pm-action {
+        text-decoration: none;
+        text-align: center;
+        padding: 9px 13px;
+        font-size: 12px;
+        font-weight: 600;
+        flex: 1;
+    }
+
+    .pm-edit {
+        background: #bd9b60;
+        color: #171413;
+    }
+
+    .pm-edit:hover {
+        background: #e0c18a;
+        color: #171413;
+    }
+
+    .pm-delete {
+        border: 1px solid #86504b;
+        color: #e0a29b;
+    }
+
+    .pm-delete:hover {
+        background: #713c39;
+        color: white;
+    }
+
+    .pm-empty {
+        background: #251f1c;
+        border: 1px solid #40332b;
+        padding: 50px 20px;
+        text-align: center;
+    }
+
+    .pm-empty h3 {
+        font-family: Georgia, serif;
+        font-size: 27px;
+        font-weight: 400;
+    }
+
+    @media(max-width: 576px) {
+        .pm-hero {
+            padding: 30px 0;
+        }
+
+        .pm-poster,
+        .pm-placeholder {
+            height: 200px;
+        }
+
+        .pm-card-body {
+            padding: 16px;
+        }
+    }
+</style>
+
+<div class="pm-page">
+
+    <section class="pm-hero">
+        <div class="container">
+            <div class="row align-items-center gy-3">
+                <div class="col-lg-8">
+                    <div class="pm-eyebrow">JKUAT Drama Club / Administration</div>
+                    <h1>Our Productions</h1>
+                    <p>Every performance tells a story. Manage the stories we bring to the stage.</p>
+                </div>
+
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{% url 'create_production' %}" class="pm-add">
+                        + Add New Production
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container pm-content">
+
+        <div class="pm-section-heading">
+            <div>
+                <div class="pm-eyebrow">Creative Portfolio</div>
+                <h2>Production Library</h2>
+            </div>
+
+            <div class="pm-count">
+                {{ productions|length }} PRODUCTION{{ productions|length|pluralize }}
+            </div>
+        </div>
+
+        {% if productions %}
+        <div class="row g-4">
+
+            {% for production in productions %}
+            <div class="col-md-6 col-lg-4">
+
+                <article class="pm-card">
+
+                    {% if production.poster %}
+                        <img class="pm-poster"
+                             src="{{ production.poster.url }}"
+                             alt="{{ production.title }}">
+                    {% else %}
+                        <div class="pm-placeholder">
+                            {{ production.title }}
+                        </div>
+                    {% endif %}
+
+                    <div class="pm-card-body">
+
+                        <div class="d-flex justify-content-between align-items-center gap-2">
+                            <span class="pm-category">{{ production.category }}</span>
+
+                            {% if production.is_published %}
+                                <span class="pm-status pm-published">Published</span>
+                            {% else %}
+                                <span class="pm-status pm-draft">Draft</span>
+                            {% endif %}
+                        </div>
+
+                        <h3>{{ production.title }}</h3>
+
+                        <div class="pm-date">
+                            {% if production.production_date %}
+                                {{ production.production_date|date:"d F Y" }}
+                            {% else %}
+                                Performance date not set
+                            {% endif %}
+                        </div>
+
+                        <p class="pm-description">
+                            {{ production.description|truncatewords:17 }}
+                        </p>
+
+                        <div class="pm-actions">
+                            <a href="{% url 'update_production' production.pk %}"
+                               class="pm-action pm-edit">Edit</a>
+
+                            <a href="{% url 'delete_production' production.pk %}"
+                               class="pm-action pm-delete">Delete</a>
+                        </div>
+
+                    </div>
+                </article>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+        <div class="pm-empty">
+            <div class="pm-eyebrow mb-3">The stage is waiting</div>
+            <h3>No productions have been added yet.</h3>
+            <p class="text-muted">Start building the club's creative portfolio.</p>
+            <a href="{% url 'create_production' %}" class="pm-add mt-3">
+                Create First Production
+            </a>
+        </div>
+        {% endif %}
+
+    </section>
+</div>
+
+{% endblock %}

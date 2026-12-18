@@ -1,0 +1,357 @@
+
+{% extends "main.html" %}
+
+{% block content %}
+
+<style>
+    .members-page {
+        background: #f7f5f0;
+        min-height: 100vh;
+        padding: 55px 0;
+    }
+
+    .members-header {
+        background: linear-gradient(120deg, #171313, #3b171e);
+        color: #fff;
+        padding: 38px;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        border-bottom: 4px solid #c6a04a;
+    }
+
+    .members-header h1 {
+        font-family: Georgia, serif;
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .members-header p {
+        color: #e2d9d0;
+        margin-bottom: 0;
+    }
+
+    .gold-text {
+        color: #d5b15e;
+    }
+
+    .member-stat {
+        background: white;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        border-left: 4px solid #c6a04a;
+        margin-bottom: 25px;
+    }
+
+    .member-stat h3 {
+        font-size: 30px;
+        font-weight: bold;
+        color: #391820;
+        margin: 0;
+    }
+
+    .member-stat p {
+        color: #777;
+        margin: 5px 0 0;
+    }
+
+    .members-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+    }
+
+    .members-card h4 {
+        font-family: Georgia, serif;
+        color: #391820;
+        font-weight: bold;
+    }
+
+    .member-search {
+        max-width: 350px;
+        border-radius: 25px;
+        padding: 11px 18px;
+        border: 1px solid #ddd;
+    }
+
+    .members-table {
+        margin-top: 20px;
+        vertical-align: middle;
+    }
+
+    .members-table thead th {
+        background: #28191b;
+        color: #e4c477;
+        padding: 16px 12px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        white-space: nowrap;
+    }
+
+    .members-table tbody td {
+        padding: 15px 12px;
+        color: #444;
+        border-bottom: 1px solid #eee;
+        font-size: 14px;
+    }
+
+    .members-table tbody tr:hover {
+        background: #fcf8ef;
+    }
+
+    .member-photo {
+        width: 45px;
+        height: 45px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid #d5b15e;
+    }
+
+    .member-initial {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #391820;
+        color: #e4c477;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    .btn-gold {
+        background: #c6a04a;
+        color: #211719;
+        border: none;
+        border-radius: 7px;
+        padding: 11px 20px;
+        font-weight: bold;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-gold:hover {
+        background: #b18b36;
+        color: #fff;
+    }
+
+    .action-btn {
+        font-size: 12px;
+        border-radius: 6px;
+        padding: 6px 10px;
+        text-decoration: none;
+        display: inline-block;
+        margin: 2px;
+    }
+
+    .edit-btn {
+        background: #f0eadb;
+        color: #654d16;
+    }
+
+    .delete-btn {
+        background: #f8e5e5;
+        color: #a32626;
+    }
+
+    .empty-members {
+        padding: 45px 15px;
+        text-align: center;
+        color: #777;
+    }
+
+    @media (max-width: 768px) {
+        .members-header {
+            padding: 25px;
+        }
+
+        .members-header h1 {
+            font-size: 25px;
+        }
+
+        .members-card {
+            padding: 15px;
+        }
+    }
+</style>
+
+<div class="members-page">
+    <div class="container">
+
+        <!-- Page Header -->
+        <div class="members-header">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <p class="gold-text text-uppercase fw-bold small">
+                        JKUAT Drama Club Administration
+                    </p>
+
+                    <h1>Our Club Members</h1>
+
+                    <p>
+                        Manage, view and maintain the records of our
+                        creative community.
+                    </p>
+                </div>
+
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <a href="{% url 'createmember' %}" class="btn-gold">
+                        + Register New Member
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Member Statistics -->
+        <div class="row">
+            <div class="col-md-4 col-sm-6">
+                <div class="member-stat">
+                    <p>Total Registered Members</p>
+                    <h3>{{ members|length }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Members Table -->
+        <div class="members-card">
+
+            <div class="d-flex flex-wrap justify-content-between
+                        align-items-center gap-3">
+
+                <div>
+                    <h4>Member Directory</h4>
+                    <p class="text-muted small mb-0">
+                        All registered Drama Club members
+                    </p>
+                </div>
+
+                <input
+                    type="text"
+                    id="memberSearch"
+                    class="form-control member-search"
+                    placeholder="Search members..."
+                >
+            </div>
+
+            <div class="table-responsive">
+                <table class="table members-table" id="membersTable">
+
+                    <thead>
+                        <tr>
+                            <th>Photo</th>
+                            <th>Registration No.</th>
+                            <th>Member Name</th>
+                            <th>Course</th>
+                            <th>Department</th>
+                            <th>Phone</th>
+                            <th>Date Joined</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for member in members %}
+                        <tr>
+                            <td>
+                                {% if member.photo %}
+                                    <img
+                                        src="{{ member.photo.url }}"
+                                        alt="{{ member.name }}"
+                                        class="member-photo"
+                                    >
+                                {% else %}
+                                    <div class="member-initial">
+                                        {{ member.name|first|upper }}
+                                    </div>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ member.registrationnumber }}</td>
+                            <td class="fw-semibold">{{ member.name }}</td>
+                            <td>{{ member.course }}</td>
+                            <td>{{ member.department }}</td>
+                            <td>{{ member.phonenumber|default:"—" }}</td>
+                            <td>{{ member.date_joined|date:"d M Y" }}</td>
+
+                            <td>
+                                <a
+                                    href="{% url 'updatemember' member.registrationnumber %}"
+                                    class="action-btn edit-btn"
+                                >
+                                    Edit
+                                </a>
+
+                                <a
+                                    href="{% url 'deletemember' member.registrationnumber %}"
+                                    class="action-btn delete-btn"
+                                >
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="8">
+                                <div class="empty-members">
+                                    <h5>No members registered yet</h5>
+                                    <p>Start building the club directory.</p>
+                                    <a href="{% url 'createmember' %}"
+                                       class="btn-gold">
+                                        Register First Member
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+            <p id="noSearchResults"
+               class="text-center text-muted py-4"
+               style="display:none;">
+                No matching members found.
+            </p>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const searchInput = document.getElementById("memberSearch");
+    const memberRows = document.querySelectorAll(
+        "#membersTable tbody tr"
+    );
+    const noResults = document.getElementById("noSearchResults");
+
+    searchInput.addEventListener("input", function () {
+        const searchValue = this.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        memberRows.forEach(function (row) {
+            const matches = row.textContent
+                .toLowerCase()
+                .includes(searchValue);
+
+            row.style.display = matches ? "" : "none";
+
+            if (matches) {
+                visibleCount++;
+            }
+        });
+
+        noResults.style.display =
+            visibleCount === 0 && memberRows.length > 0
+                ? "block"
+                : "none";
+    });
+</script>
+
+{% endblock %}
+

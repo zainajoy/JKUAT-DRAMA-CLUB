@@ -1,0 +1,639 @@
+
+{% extends "main.html" %}
+
+{% block title %}Event Management | JKUAT Drama Club{% endblock %}
+
+{% block content %}
+
+<style>
+.event-dashboard {
+    max-width: 1500px;
+    margin: 55px auto;
+    padding: 0 30px 50px;
+    color: #f4eee5;
+}
+
+/* HEADER */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 38px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #49392f;
+}
+
+.eyebrow {
+    color: #c6a15b;
+    letter-spacing: 3px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.dashboard-header h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 400;
+    margin: 12px 0;
+    color: #f4eee5;
+}
+
+.dashboard-header p,
+.panel-header p {
+    color: #aaa29a;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.add-event-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 22px;
+    background: #c6a15b;
+    color: #171411;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 2px;
+    transition: .25s;
+    white-space: nowrap;
+}
+
+.add-event-btn:hover {
+    background: #e0bd79;
+    color: #171411;
+}
+
+.add-event-btn span {
+    font-size: 19px;
+}
+
+/* STATISTICS */
+.event-statistics {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    background: #211b19;
+    border: 1px solid #40332b;
+    padding: 23px 20px;
+    transition: .25s;
+}
+
+.stat-card:hover {
+    border-color: #a98750;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    right: -28px;
+    bottom: -28px;
+    border: 1px solid rgba(197,163,106,.12);
+    transform: rotate(45deg);
+}
+
+.stat-label {
+    display: block;
+    color: #aaa29a;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+}
+
+.stat-card strong {
+    display: block;
+    color: #e5c58a;
+    font-family: Georgia, serif;
+    font-size: 39px;
+    font-weight: 400;
+    margin: 10px 0 2px;
+}
+
+.stat-description {
+    color: #898078;
+    font-size: 10px;
+}
+
+/* EVENTS PANEL */
+.events-panel {
+    background: #211b19;
+    border: 1px solid #40332b;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 27px 25px;
+    border-bottom: 1px solid #40332b;
+    gap: 15px;
+}
+
+.panel-header h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 400;
+    color: #e9d6b1;
+    margin: 0 0 6px;
+}
+
+.event-count {
+    color: #c6a15b;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 9px 12px;
+    border: 1px solid #57442e;
+}
+
+/* TABLE */
+.table-responsive {
+    width: 100%;
+}
+
+.events-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 920px;
+}
+
+.events-table thead {
+    background: #191512;
+}
+
+.events-table th {
+    padding: 17px 18px;
+    color: #a99c89;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.events-table td {
+    padding: 19px 18px;
+    border-top: 1px solid #393128;
+    vertical-align: middle;
+}
+
+.events-table tbody tr {
+    transition: background .2s;
+}
+
+.events-table tbody tr:hover {
+    background: #29231f;
+}
+
+/* EVENT DETAILS */
+.event-title-cell {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 190px;
+}
+
+.event-title-cell strong {
+    display: block;
+    font-size: 12px;
+    color: #f4eee5;
+    max-width: 190px;
+}
+
+.event-title-cell small,
+.date-cell small {
+    display: block;
+    color: #958b80;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.event-thumbnail {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: 1px solid #514536;
+}
+
+.event-thumbnail.placeholder {
+    display: grid;
+    place-items: center;
+    background: #393128;
+    color: #c6a15b;
+    font-size: 22px;
+}
+
+.date-cell strong {
+    color: #e9d6b1;
+    font-size: 12px;
+}
+
+.new-date {
+    color: #e2b66d !important;
+}
+
+.location-cell {
+    color: #c4b9ad;
+    font-size: 11px;
+}
+
+/* STATUS */
+.status-badge {
+    display: inline-block;
+    padding: 7px 10px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+
+.status-upcoming {
+    background: #263c32;
+    color: #9bc7a8;
+    border-color: #426148;
+}
+
+.status-ongoing {
+    background: #263b4c;
+    color: #9bc8e7;
+    border-color: #426276;
+}
+
+.status-completed {
+    background: #343434;
+    color: #c2c2c2;
+    border-color: #555;
+}
+
+.status-postponed {
+    background: #49391f;
+    color: #e9c47d;
+    border-color: #80633a;
+}
+
+.status-cancelled {
+    background: #492727;
+    color: #e5a1a1;
+    border-color: #794343;
+}
+
+/* PUBLICATION */
+.visibility {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.visibility span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.visibility.published {
+    color: #a5c9a7;
+}
+
+.visibility.published span {
+    background: #80b78a;
+}
+
+.visibility.unpublished {
+    color: #c1aaa0;
+}
+
+.visibility.unpublished span {
+    background: #9b7165;
+}
+
+/* ACTIONS */
+.action-buttons {
+    display: flex;
+    gap: 7px;
+}
+
+.action-btn {
+    padding: 8px 11px;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.edit-btn {
+    background: #393128;
+    color: #e9d6b1;
+}
+
+.edit-btn:hover {
+    background: #80633a;
+    color: white;
+}
+
+.delete-btn {
+    background: #492727;
+    color: #e5a1a1;
+}
+
+.delete-btn:hover {
+    background: #743838;
+    color: white;
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.empty-icon {
+    color: #c6a15b;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: #e9d6b1;
+}
+
+.empty-state p {
+    max-width: 420px;
+    margin: 10px auto 25px;
+    color: #aaa29a;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+.dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #40332b;
+    color: #8f8173;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1100px) {
+    .event-statistics {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .event-dashboard {
+        margin: 35px auto;
+        padding: 0 15px 30px;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .event-statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 22px 18px;
+    }
+
+    .dashboard-footer {
+        flex-direction: column;
+    }
+}
+
+@media(max-width: 380px) {
+    .event-statistics {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<section class="event-dashboard">
+
+    <div class="dashboard-header">
+        <div>
+            <span class="eyebrow">JKUAT DRAMA CLUB · COMMITTEE WORKSPACE</span>
+            <h1>Event Management</h1>
+            <p>Plan, organise and manage the club's events from one place.</p>
+        </div>
+
+        <a href="{% url 'createevent' %}" class="add-event-btn">
+            <span>＋</span> Create New Event
+        </a>
+    </div>
+
+    <div class="event-statistics">
+
+        <div class="stat-card">
+            <span class="stat-label">TOTAL EVENTS</span>
+            <strong>{{ total_events }}</strong>
+            <span class="stat-description">All recorded events</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">PUBLISHED</span>
+            <strong>{{ published_events }}</strong>
+            <span class="stat-description">Visible on the website</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">UPCOMING</span>
+            <strong>{{ upcoming_events }}</strong>
+            <span class="stat-description">Scheduled events</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">COMPLETED</span>
+            <strong>{{ completed_events }}</strong>
+            <span class="stat-description">Events already held</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">POSTPONED</span>
+            <strong>{{ postponed_events }}</strong>
+            <span class="stat-description">Events with changed dates</span>
+        </div>
+
+    </div>
+
+    <div class="events-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>All Club Events</h2>
+                <p>Review event schedules, publication and current status.</p>
+            </div>
+
+            <span class="event-count">
+                {{ total_events }} EVENT{{ total_events|pluralize|upper }}
+            </span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="events-table">
+
+                <thead>
+                    <tr>
+                        <th>EVENT</th>
+                        <th>DATE & TIME</th>
+                        <th>LOCATION</th>
+                        <th>STATUS</th>
+                        <th>VISIBILITY</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for event in events %}
+
+                    <tr>
+                        <td>
+                            <div class="event-title-cell">
+
+                                {% if event.poster %}
+                                    <img
+                                        src="{{ event.poster.url }}"
+                                        alt="{{ event.title }}"
+                                        class="event-thumbnail"
+                                    >
+                                {% else %}
+                                    <div class="event-thumbnail placeholder">
+                                        <span>✦</span>
+                                    </div>
+                                {% endif %}
+
+                                <div>
+                                    <strong>{{ event.title }}</strong>
+                                    <small>Event #{{ event.pk }}</small>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="date-cell">
+                                <strong>{{ event.date|date:"d M Y" }}</strong>
+
+                                {% if event.start_time %}
+                                    <small>{{ event.start_time|time:"g:i A" }}</small>
+                                {% else %}
+                                    <small>Time not specified</small>
+                                {% endif %}
+
+                                {% if event.end_time %}
+                                    <small>Ends {{ event.end_time|time:"g:i A" }}</small>
+                                {% endif %}
+
+                                {% if event.status == "postponed" and event.postponed_to %}
+                                    <small class="new-date">
+                                        New date: {{ event.postponed_to|date:"d M Y" }}
+                                    </small>
+                                {% endif %}
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="location-cell">{{ event.location }}</span>
+                        </td>
+
+                        <td>
+                            <span class="status-badge status-{{ event.status }}">
+                                {{ event.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if event.is_published %}
+                                <span class="visibility published">
+                                    <span></span> Published
+                                </span>
+                            {% else %}
+                                <span class="visibility unpublished">
+                                    <span></span> Unpublished
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+                                <a
+                                    href="{% url 'updateevent' event.pk %}"
+                                    class="action-btn edit-btn"
+                                >
+                                    Edit
+                                </a>
+
+                                <a
+                                    href="{% url 'deleteevent' event.pk %}"
+                                    class="action-btn delete-btn"
+                                >
+                                    Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6">
+                            <div class="empty-state">
+                                <div class="empty-icon">✦</div>
+                                <h3>No Events Yet</h3>
+                                <p>
+                                    Your event schedule is currently empty.
+                                    Create your first event to get started.
+                                </p>
+
+                                <a href="{% url 'createevent' %}" class="add-event-btn">
+                                    Create First Event
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+    <div class="dashboard-footer">
+        <span>JKUAT DRAMA CLUB</span>
+        <span>EVENT MANAGEMENT WORKSPACE</span>
+    </div>
+
+</section>
+
+{% endblock %}

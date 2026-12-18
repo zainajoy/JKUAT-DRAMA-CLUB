@@ -1,97 +1,353 @@
+
 {% extends "main.html" %}
+
+{% block title %}Our Productions | JKUAT Drama Club{% endblock %}
+
 {% block content %}
 
 <style>
-  html, body {
-    height: 100%;
-    margin: 0;
-  }
-  body {
-    background: url("https://www.pexels.com/photo/dramatic-red-curtains-on-stage-with-lighting-29138258/") no-repeat center center fixed;
-    background-size: cover;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-  }
+    .prod-page {
+        background: #171413;
+        color: #f4eee4;
+        min-height: 100vh;
+    }
 
-  .page-overlay {
-    min-height: 100vh;
-    background: linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.72));
-    padding: 60px 20px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-  }
+    .prod-hero {
+        position: relative;
+        padding: 85px 0 75px;
+        background:
+            linear-gradient(90deg, rgba(20,14,14,.97), rgba(39,19,22,.88)),
+            radial-gradient(circle at 80% 40%, #70413a, #211514 65%);
+        border-bottom: 1px solid #80613a;
+        overflow: hidden;
+    }
 
-  .container-wrap {
-    max-width: 1000px;
-    margin: 0 auto;
-    width: 100%;
-    color: #fff;
-  }
+    .prod-hero:after {
+        content: "THEATRE";
+        position: absolute;
+        right: -20px;
+        bottom: -55px;
+        font-family: Georgia, serif;
+        font-size: clamp(90px, 17vw, 220px);
+        color: rgba(255,255,255,.025);
+        pointer-events: none;
+        white-space: nowrap;
+    }
 
-  .main-title {
-    font-size: 56px;
-    font-weight: 900;
-    color: #ffd54d;
-    text-transform: uppercase;
-    text-align: center;
-    margin-bottom: 28px;
-    text-shadow: 4px 4px 18px rgba(0,0,0,0.8);
-  }
+    .prod-eyebrow {
+        color: #c5a36a;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 4px;
+    }
 
-  .production-link {
-    display: block;
-    background: rgba(255,255,255,0.06);
-    border-left: 5px solid #ffd54d;
-    padding: 18px 20px;
-    margin-bottom: 14px;
-    border-radius: 10px;
-    text-decoration: none;
-    color: #fff;
-    font-weight: 700;
-    font-size: 18px;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.6);
-    transition: transform .18s ease, background.18s ease, color .18s ease;
-  }
+    .prod-hero h1 {
+        font-family: Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(43px, 7vw, 76px);
+        line-height: 1.05;
+        margin: 18px 0;
+    }
 
-  .production-link:hover {
-    transform: scale(1.02);
-    background: rgba(255,215,0,0.42);
-    color: #000;
-  }
+    .prod-hero h1 span {
+        color: #c5a36a;
+        font-style: italic;
+    }
 
-  @media (max-width: 576px) {
-    .main-title { font-size: 34px; }
-    .production-link { font-size: 16px; padding: 14px; }
-  }
+    .prod-hero p {
+        color: #c7bbb0;
+        font-size: 15px;
+        line-height: 1.9;
+        max-width: 590px;
+    }
+
+    .prod-intro {
+        padding: 48px 0 25px;
+    }
+
+    .prod-intro h2 {
+        font-family: Georgia, serif;
+        font-size: 31px;
+        font-weight: 400;
+    }
+
+    .prod-intro p {
+        color: #aa9d91;
+        font-size: 13px;
+        max-width: 650px;
+        line-height: 1.8;
+    }
+
+    .prod-grid {
+        padding: 15px 0 75px;
+    }
+
+    .prod-card {
+        height: 100%;
+        background: #251f1c;
+        border: 1px solid #40332b;
+        overflow: hidden;
+        transition: transform .3s, border-color .3s;
+    }
+
+    .prod-card:hover {
+        border-color: #b99a58;
+    }
+
+    .prod-card-link {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .prod-card-link:hover {
+        color: inherit;
+    }
+
+    .prod-image-wrap {
+        position: relative;
+        height: 310px;
+        background: linear-gradient(145deg, #49262a, #211714);
+        overflow: hidden;
+    }
+
+    .prod-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .5s;
+    }
+
+    .prod-card:hover .prod-image {
+    }
+
+    .prod-no-image {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 25px;
+        color: #d1b47d;
+        font-family: Georgia, serif;
+        font-size: 28px;
+        background:
+            radial-gradient(circle at center, #593238, #211714 75%);
+    }
+
+    .prod-category {
+        position: absolute;
+        left: 17px;
+        bottom: 17px;
+        background: rgba(23,20,19,.9);
+        color: #d9bd88;
+        padding: 8px 12px;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .prod-card-body {
+        padding: 23px;
+    }
+
+    .prod-date {
+        color: #c5a36a;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .prod-card h3 {
+        font-family: Georgia, serif;
+        font-weight: 400;
+        font-size: 27px;
+        margin: 11px 0;
+        color: #f5eee4;
+    }
+
+    .prod-description {
+        color: #bdb0a4;
+        font-size: 13px;
+        line-height: 1.8;
+        min-height: 68px;
+    }
+
+    .prod-card-footer {
+        border-top: 1px solid #40332b;
+        margin-top: 18px;
+        padding-top: 16px;
+    }
+
+    .prod-details-link,
+    .prod-video-link {
+        color: #d4b579;
+        text-decoration: none;
+        font-size: 12px;
+        letter-spacing: .5px;
+        font-weight: 600;
+    }
+
+    .prod-details-link:hover,
+    .prod-video-link:hover {
+        color: #fff0c8;
+    }
+
+    .prod-card-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .prod-empty {
+        text-align: center;
+        padding: 75px 20px;
+        background: #251f1c;
+        border: 1px solid #40332b;
+        margin-bottom: 70px;
+    }
+
+    .prod-empty h3 {
+        font-family: Georgia, serif;
+        font-size: 30px;
+        font-weight: 400;
+    }
+
+    .prod-empty p {
+        color: #bdb0a4;
+        font-size: 14px;
+    }
+
+    @media(max-width: 576px) {
+        .prod-hero {
+            padding: 65px 0 55px;
+        }
+
+        .prod-image-wrap {
+            height: 250px;
+        }
+
+        .prod-card-body {
+            padding: 19px;
+        }
+    }
 </style>
 
-<div class="page-overlay">
-  <div class="container-wrap">
+<div class="prod-page">
 
-    <h1 class="main-title">Our Productions</h1>
+    <section class="prod-hero">
+        <div class="container">
+            <div class="prod-eyebrow">JKUAT Drama Club · Our Creative Portfolio</div>
 
-    <!-- Replace VIDEO_ID_* with real YouTube video IDs -->
-    <a class="production-link" href="https://youtu.be/YZSnnNTOSV4?si=3VSR0RBV5L0Z7F_i" target="_blank" rel="noopener">
-       🎬 Production BRAVO ARTS – MAFUNDI 
-    </a>
+            <h1>Stories That<br><span>Come Alive.</span></h1>
 
-    <a class="production-link" href="https://youtu.be/ABHE-ED8gzo?si=1xe-347BFDApZh30" target="_blank" rel="noopener">
-      🎭  DRIVEARTS – ROOM 103
-    </a>
+            <p>
+                From powerful theatre performances to film, spoken word and
+                musical showcases, every production is an expression of
+                creativity, courage and the art of storytelling.
+            </p>
+        </div>
+    </section>
 
-    <a class="production-link" href="https://youtu.be/YZSnnNTOSV4?si=3VSR0RBV5L0Z7F_i" target="_blank" rel="noopener">
-      🎤 THEATER MOGULS – WRONG LOVE LETTER
-    </a>
+    <section class="container prod-intro">
+        <div class="prod-eyebrow">On Stage & Beyond</div>
+        <h2 class="mt-2">Explore Our Productions</h2>
+        <p>
+            Discover the performances, creative projects and stories
+            brought to life by the JKUAT Drama Club.
+        </p>
+    </section>
 
-    <a class="production-link" href="https://www.youtube.com/watch?v=VIDEO_ID_4" target="_blank" rel="noopener">
-      🎥 Production 4 — Short Film
-    </a>
+    <section class="container prod-grid">
 
-  </div>
+        {% if productions %}
+        <div class="row g-4">
+
+            {% for production in productions %}
+            <div class="col-md-6 col-lg-4">
+
+                <article class="prod-card">
+
+                    <a href="{% url 'production_detail' production.pk %}"
+                       class="prod-card-link">
+
+                        <div class="prod-image-wrap">
+
+                            {% if production.poster %}
+                                <img
+                                    src="{{ production.poster.url }}"
+                                    alt="{{ production.title }}"
+                                    class="prod-image">
+                            {% else %}
+                                <div class="prod-no-image">
+                                    {{ production.title }}
+                                </div>
+                            {% endif %}
+
+                            <span class="prod-category">
+                                {{ production.category }}
+                            </span>
+
+                        </div>
+
+                        <div class="prod-card-body">
+
+                            <div class="prod-date">
+                                {% if production.production_date %}
+                                    {{ production.production_date|date:"d F Y" }}
+                                {% else %}
+                                    JKUAT Drama Club Production
+                                {% endif %}
+                            </div>
+
+                            <h3>{{ production.title }}</h3>
+
+                            <p class="prod-description">
+                                {{ production.description|truncatewords:28 }}
+                            </p>
+
+                        </div>
+
+                    </a>
+
+                    <div class="prod-card-body pt-0">
+                        <div class="prod-card-footer prod-card-actions">
+
+                            <a href="{% url 'production_detail' production.pk %}"
+                               class="prod-details-link">
+                                Explore Production &rarr;
+                            </a>
+
+                            {% if production.video_url %}
+                                <a href="{{ production.video_url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="prod-video-link">
+                                    <i class="bi bi-play-circle"></i>
+                                    Watch Trailer
+                                </a>
+                            {% endif %}
+
+                        </div>
+                    </div>
+
+                </article>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+        <div class="prod-empty">
+            <div class="prod-eyebrow mb-3">Coming to the stage</div>
+            <h3>Our next story is waiting.</h3>
+            <p>Our productions will be featured here. Stay connected with the club.</p>
+        </div>
+        {% endif %}
+
+    </section>
+
 </div>
 
 {% endblock %}
-
-
-
-
