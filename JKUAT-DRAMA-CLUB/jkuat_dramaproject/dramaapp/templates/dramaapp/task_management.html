@@ -1,0 +1,71 @@
+{% extends "main.html" %}
+
+{% block title %}Task Management | JKUAT Drama Club{% endblock %}
+
+{% block extra_css %}
+<style>
+.task-management-page { background:#f7f5f0; min-height:75vh; padding:55px 0 80px; }
+.task-management-page h1 { font-family:'Cormorant Garamond',serif; font-size:3.5rem; color:#211b18; }
+.management-card { background:#fff; border:1px solid #e9e3d9; border-radius:5px; padding:24px; margin-top:20px; }
+.management-card h2 { font-family:'Cormorant Garamond',serif; }
+.management-table th { color:#8b6b35; font-size:.78rem; text-transform:uppercase; letter-spacing:1px; }
+.management-table td { vertical-align:middle; }
+.management-button { display:inline-block; background:#b18a43; color:#fff; text-decoration:none; padding:11px 19px; border-radius:3px; }
+.management-button:hover { background:#947033; color:#fff; }
+.management-muted { color:#777; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="task-management-page">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <div class="text-uppercase small fw-bold" style="letter-spacing:2px;color:#a17b35;">Committee Workspace</div>
+                <h1>Task Management</h1>
+                <p class="management-muted">Assign responsibilities and monitor member progress.</p>
+            </div>
+            <a href="{% url 'create_task' %}" class="management-button">
+                <i class="bi bi-plus-lg me-1"></i> Assign a Task
+            </a>
+        </div>
+
+        <div class="management-card">
+            <h2 class="mb-3">Club Tasks</h2>
+            <div class="table-responsive">
+                <table class="table management-table">
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Assigned To</th>
+                            <th>Priority</th>
+                            <th>Deadline</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for task in tasks %}
+                        <tr>
+                            <td>
+                                <strong>{{ task.title }}</strong>
+                                <div class="small management-muted">{{ task.description|truncatewords:12 }}</div>
+                            </td>
+                            <td>{{ task.member.name }}</td>
+                            <td>{{ task.get_priority_display }}</td>
+                            <td>{{ task.due_date|date:"d M Y"|default:"Not set" }}</td>
+                            <td>{{ task.get_status_display }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center management-muted py-4">
+                                No tasks have been created yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

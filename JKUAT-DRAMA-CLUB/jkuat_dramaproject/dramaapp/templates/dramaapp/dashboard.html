@@ -1,426 +1,803 @@
-
 {% extends "main.html" %}
 
 {% block title %}Dashboard | JKUAT Drama Club{% endblock %}
 
 {% block content %}
 
+{% if unread_notification_count %}
+<div class="container pt-3"><a class="alert alert-info d-flex justify-content-between align-items-center text-decoration-none" href="{% url 'notifications' %}"><span>You have {{ unread_notification_count }} unread notification{{ unread_notification_count|pluralize }}.</span><strong>View notifications →</strong></a></div>
+{% endif %}
+
 <style>
-    .dashboard-wrapper {
-        min-height: 85vh;
+    .dash {
         background: #f7f4f0;
-        padding: 45px 0 70px;
+        min-height: 85vh;
+        padding: 45px 0 75px;
+        color: #321019;
     }
 
-    .dashboard-container {
+    .dash-container {
         max-width: 1200px;
         margin: auto;
-        padding: 0 20px;
+        padding: 0 22px;
     }
 
-    .dashboard-hero {
+    .dash-hero {
         background: linear-gradient(120deg, #321019, #641d30);
         color: #fff;
-        padding: 38px;
         border-radius: 18px;
-        margin-bottom: 30px;
-        box-shadow: 0 12px 30px rgba(40, 10, 20, 0.15);
+        padding: 42px;
+        margin-bottom: 32px;
+        box-shadow: 0 12px 30px rgba(40, 10, 20, .13);
     }
 
-    .dashboard-hero h1 {
-        font-family: Georgia, serif;
-        font-size: clamp(26px, 4vw, 38px);
-        margin-bottom: 10px;
-    }
-
-    .dashboard-hero p {
-        color: #eadde0;
-        margin-bottom: 0;
-    }
-
-    .dashboard-label {
-        color: #9a7130;
-        font-size: 12px;
-        font-weight: 700;
+    .dash-eyebrow {
+        color: #e8c987;
+        text-transform: uppercase;
         letter-spacing: 2px;
-        margin-bottom: 10px;
-    }
-
-    .dashboard-section-title {
-        color: #421522;
-        font-family: Georgia, serif;
-        font-size: 25px;
-        margin: 35px 0 18px;
-    }
-
-    .dashboard-card {
-        display: block;
-        height: 100%;
-        background: #fff;
-        padding: 25px;
-        border-radius: 15px;
-        border: 1px solid #eee6df;
-        text-decoration: none;
-        color: #321019;
-        transition: 0.25s ease;
-        box-shadow: 0 5px 18px rgba(30, 15, 10, 0.04);
-    }
-
-    .dashboard-card:hover {
-        border-color: #b18a45;
-        box-shadow: 0 12px 25px rgba(30, 15, 10, 0.10);
-        color: #641d30;
-    }
-
-    .dashboard-icon {
-        width: 48px;
-        height: 48px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #f4e9e6;
-        border-radius: 12px;
-        color: #751f37;
-        font-size: 23px;
-        margin-bottom: 18px;
-    }
-
-    .dashboard-card h3 {
-        font-size: 18px;
-        font-weight: 700;
-        margin-bottom: 8px;
-    }
-
-    .dashboard-card p {
-        font-size: 14px;
-        color: #777;
-        margin-bottom: 0;
-        line-height: 1.6;
-    }
-
-    .dashboard-stat {
-        background: white;
-        border: 1px solid #eee6df;
-        border-radius: 14px;
-        padding: 22px;
-        height: 100%;
-    }
-
-    .dashboard-stat span {
-        color: #777;
-        font-size: 13px;
-    }
-
-    .dashboard-stat h2 {
-        color: #641d30;
-        font-size: 30px;
-        font-weight: 700;
-        margin: 8px 0 0;
-    }
-
-    .dashboard-event {
-        background: white;
-        border: 1px solid #eee6df;
-        border-radius: 12px;
-        padding: 17px 20px;
+        font-size: 11px;
+        font-weight: 800;
         margin-bottom: 12px;
     }
 
-    .dashboard-event h4 {
-        font-size: 16px;
-        color: #421522;
-        margin-bottom: 5px;
+    .dash-hero h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(28px, 4vw, 42px);
+        margin: 0 0 12px;
     }
 
-    .dashboard-event p {
+    .dash-hero p {
+        color: #eadde0;
+        max-width: 650px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .dash-role {
+        display: inline-block;
+        margin-top: 18px;
+        padding: 7px 14px;
+        border: 1px solid rgba(232, 201, 135, .55);
+        border-radius: 30px;
+        color: #f4d79e;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .dash-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .dash-button {
+        display: inline-block;
+        padding: 11px 19px;
+        border-radius: 7px;
+        background: #b18a45;
+        border: 1px solid #b18a45;
+        color: #fff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .dash-button:hover {
+        background: #947039;
+        border-color: #947039;
+        color: #fff;
+    }
+
+    .dash-button-light {
+        background: transparent;
+        border-color: rgba(244, 215, 158, .65);
+        color: #f4d79e;
+    }
+
+    .dash-button-light:hover {
+        background: #b18a45;
+        border-color: #b18a45;
+        color: #fff;
+    }
+
+    .dash-section {
+        margin-top: 38px;
+    }
+
+    .dash-section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 18px;
+    }
+
+    .dash-section-heading h2 {
+        color: #421522;
+        font-family: Georgia, serif;
+        font-size: 25px;
+        margin: 0;
+    }
+
+    .dash-section-heading p {
+        color: #888;
+        font-size: 13px;
+        margin: 5px 0 0;
+    }
+
+    .dash-card {
+        display: block;
+        height: 100%;
+        padding: 25px;
+        background: #fff;
+        border: 1px solid #eee6df;
+        border-radius: 14px;
+        color: #321019;
+        text-decoration: none;
+        box-shadow: 0 5px 18px rgba(30, 15, 10, .035);
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .dash-card:hover {
+        border-color: #b18a45;
+        box-shadow: 0 9px 22px rgba(30, 15, 10, .08);
+        color: #641d30;
+    }
+
+    .dash-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: #f5eae7;
+        color: #751f37;
+        font-size: 22px;
+        margin-bottom: 19px;
+    }
+
+    .dash-card h3 {
+        font-size: 17px;
+        font-weight: 750;
+        margin-bottom: 9px;
+    }
+
+    .dash-card p {
+        font-size: 13px;
+        color: #777;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .dash-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 14px;
+    }
+
+    .dash-stat {
+        background: #fff;
+        border: 1px solid #eee6df;
+        border-radius: 13px;
+        padding: 21px;
+    }
+
+    .dash-stat span {
+        display: block;
+        color: #777;
+        font-size: 12px;
+    }
+
+    .dash-stat strong {
+        display: block;
+        color: #641d30;
+        font-size: 30px;
+        margin-top: 7px;
+    }
+
+    .dash-event {
+        background: #fff;
+        border: 1px solid #eee6df;
+        border-radius: 12px;
+        padding: 18px 21px;
+        margin-bottom: 12px;
+    }
+
+    .dash-event h3 {
+        font-size: 16px;
+        color: #421522;
+        margin: 0 0 7px;
+    }
+
+    .dash-event p {
         font-size: 13px;
         color: #777;
         margin: 0;
     }
 
-    .dashboard-btn {
-        display: inline-block;
-        background: #b18a45;
-        color: white;
-        padding: 11px 20px;
-        border-radius: 7px;
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 600;
-        transition: 0.2s;
-    }
-
-    .dashboard-btn:hover {
-        background: #947039;
-        color: white;
-    }
-
-    .dashboard-btn-outline {
-        display: inline-block;
-        border: 1px solid #b18a45;
-        color: #f4d79e;
-        padding: 10px 18px;
-        border-radius: 7px;
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 600;
-    }
-
-    .dashboard-btn-outline:hover {
-        background: #b18a45;
-        color: white;
-    }
-
-    .dashboard-empty {
-        background: white;
-        padding: 25px;
+    .dash-notice {
+        padding: 23px;
         border-radius: 12px;
-        color: #777;
         border: 1px solid #eee6df;
+        background: #fff;
+        color: #666;
+        line-height: 1.7;
     }
 
-    @media (max-width: 576px) {
-        .dashboard-hero {
-            padding: 26px 22px;
+    .dash-notice strong {
+        color: #421522;
+    }
+
+    .dash-status {
+        display: inline-block;
+        padding: 5px 11px;
+        border-radius: 30px;
+        background: #f5eae7;
+        color: #641d30;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+        .dash {
+            padding-top: 25px;
         }
 
-        .dashboard-section-title {
+        .dash-hero {
+            padding: 27px 22px;
+        }
+
+        .dash-section-heading h2 {
             font-size: 22px;
         }
     }
 </style>
 
-<div class="dashboard-wrapper">
-    <div class="dashboard-container">
+<div class="dash">
+    <div class="dash-container">
+
+        <!-- ADMINISTRATOR DASHBOARD -->
 
         {% if request.user.is_staff %}
 
-            <!-- COMMITTEE DASHBOARD -->
+            <section class="dash-hero">
+                <div class="dash-eyebrow">JKUAT Drama Club · Administration</div>
 
-            <div class="dashboard-hero">
-                <div class="dashboard-label" style="color: #e8c987;">
-                    JKUAT Drama Club
-                </div>
-
-                <h1>Committee Dashboard</h1>
+                <h1>Welcome, {{ request.user.get_full_name|default:request.user.username }}</h1>
 
                 <p>
-                    Welcome, {{ request.user.get_full_name|default:request.user.username }}.
-                    Manage the club's activities from one place.
+                    Your administrative workspace for overseeing the website
+                    and managing the club's activities.
                 </p>
 
-                <div class="mt-4 d-flex flex-wrap gap-2">
-                    <a href="{% url 'event' %}" class="dashboard-btn-outline">
-                        View Public Website
+                <span class="dash-role">Technical Administrator</span>
+
+                <div class="dash-hero-actions">
+                    <a href="{% url 'profile' %}" class="dash-button">My Profile</a>
+                    <a href="{% url 'homepage' %}" class="dash-button dash-button-light">
+                        Visit Website
                     </a>
 
-                    <a href="{% url 'logout' %}" class="dashboard-btn-outline">
-                        Sign Out
-                    </a>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="dash-button dash-button-light">
+                            Sign Out
+                        </button>
+                    </form>
                 </div>
-            </div>
+            </section>
 
-            <!-- STATISTICS -->
+            <section class="dash-section">
+                <div class="dash-section-heading">
+                    <div>
+                        <h2>Club Overview</h2>
+                        <p>A snapshot of the club's website activity.</p>
+                    </div>
+                </div>
 
-            <div class="row g-3">
-                <div class="col-6 col-lg-3">
-                    <div class="dashboard-stat">
+                <div class="dash-stats">
+                    <div class="dash-stat">
                         <span>Total Members</span>
-                        <h2>{{ total_members }}</h2>
+                        <strong>{{ total_members|default:"0" }}</strong>
                     </div>
-                </div>
 
-                <div class="col-6 col-lg-3">
-                    <div class="dashboard-stat">
+                    <div class="dash-stat">
                         <span>Total Events</span>
-                        <h2>{{ total_events }}</h2>
+                        <strong>{{ total_events|default:"0" }}</strong>
                     </div>
-                </div>
 
-                <div class="col-6 col-lg-3">
-                    <div class="dashboard-stat">
+                    <div class="dash-stat">
                         <span>Published Events</span>
-                        <h2>{{ published_events }}</h2>
+                        <strong>{{ published_events|default:"0" }}</strong>
+                    </div>
+
+                    <div class="dash-stat">
+                        <span>Productions</span>
+                        <strong>{{ total_productions|default:"0" }}</strong>
+                    </div>
+
+                    <div class="dash-stat">
+                        <span>Pending Applications</span>
+                        <strong>{{ pending_applications|default:"0" }}</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dash-section">
+                <div class="dash-section-heading">
+                    <div>
+                        <h2>Administration</h2>
+                        <p>Manage the main areas of the club website.</p>
                     </div>
                 </div>
 
-                <div class="col-6 col-lg-3">
-                    <div class="dashboard-stat">
-                        <span>Total Productions</span>
-                        <h2>{{ total_productions }}</h2>
+                <div class="row g-3">
+
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'readALLmember' %}" class="dash-card">
+                            <div class="dash-icon">♟</div>
+                            <h3>Members</h3>
+                            <p>View and manage club member records.</p>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'createmember' %}" class="dash-card">
+                            <div class="dash-icon">＋</div>
+                            <h3>Add Member</h3>
+                            <p>Create a new member record.</p>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'readALLevent' %}" class="dash-card">
+                            <div class="dash-icon">▦</div>
+                            <h3>Events</h3>
+                            <p>Create, edit and manage club events.</p>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'createevent' %}" class="dash-card">
+                            <div class="dash-icon">＋</div>
+                            <h3>Create Event</h3>
+                            <p>Add a new event to the club calendar.</p>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'manage_productions' %}" class="dash-card">
+                            <div class="dash-icon">▶</div>
+                            <h3>Productions</h3>
+                            <p>Manage performances, posters and videos.</p>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'membership_applications_review' %}" class="dash-card">
+                            <div class="dash-icon">✓</div>
+                            <h3>Membership Applications</h3>
+                            <p>Review and process membership applications.</p>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'task_management' %}" class="dash-card">
+                            <div class="dash-icon">☷</div>
+                            <h3>Task Management</h3>
+                            <p>Assign responsibilities and monitor progress.</p>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'productions' %}" class="dash-card">
+                            <div class="dash-icon">✦</div>
+                            <h3>Public Productions</h3>
+                            <p>Preview productions visible to visitors.</p>
+                        </a>
+                    </div>
+
+                </div>
+            </section>
+
+        <!-- COMMITTEE DASHBOARD -->
+
+        {% elif is_committee_member %}
+
+            <section class="dash-hero">
+                <div class="dash-eyebrow">JKUAT Drama Club · Leadership</div>
+
+                <h1>Welcome, {{ member.name|default:request.user.username }}</h1>
+
+                <p>
+                    Your committee workspace. Access your responsibilities
+                    and the management tools assigned to your position.
+                </p>
+
+                <span class="dash-role">
+                    {{ committee_appointment.get_position_display }}
+                </span>
+
+                <div class="dash-hero-actions">
+                    <a href="{% url 'homepage' %}" class="dash-button dash-button-light">
+                        Visit Website
+                    </a>
+
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="dash-button dash-button-light">
+                            Sign Out
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="dash-section">
+                <div class="dash-section-heading">
+                    <div>
+                        <h2>Your Management Workspace</h2>
+                        <p>Your available tools depend on your committee appointment.</p>
                     </div>
                 </div>
-            </div>
 
-            <!-- MANAGEMENT SHORTCUTS -->
+                <div class="row g-3">
 
-            <h2 class="dashboard-section-title">
-                Club Management
-            </h2>
+                    {% if can_review_applications %}
+                        <div class="col-md-6 col-lg-4">
+                            <a href="{% url 'membership_applications_review' %}" class="dash-card">
+                                <div class="dash-icon">✓</div>
+                                <h3>Membership Applications</h3>
+                                <p>Review applications and make membership decisions.</p>
+                            </a>
+                        </div>
+                    {% endif %}
 
-            <div class="row g-3">
+                    {% if can_manage_committee %}
+                        <div class="col-md-6 col-lg-4">
+                            <a href="{% url 'committee_application_reviews' %}" class="dash-card">
+                                <div class="dash-icon">♛</div>
+                                <h3>Committee Candidacies</h3>
+                                <p>Review member applications and appoint successful candidates.</p>
+                            </a>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <a href="{% url 'committee_management' %}" class="dash-card">
+                                <div class="dash-icon">♛</div>
+                                <h3>Committee Management</h3>
+                                <p>Appoint committee members, manage positions and end appointments.</p>
+                            </a>
+                        </div>
+                    {% endif %}
 
-                <div class="col-md-6 col-lg-4">
-                    <a href="{% url 'readALLmember' %}" class="dashboard-card">
-                        <div class="dashboard-icon">♟</div>
-                        <h3>Member Management</h3>
-                        <p>View, register, update and manage club members.</p>
-                    </a>
+                    {% if can_manage_members %}
+                        <div class="col-md-6 col-lg-4">
+                            <a href="{% url 'readALLmember' %}" class="dash-card">
+                                <div class="dash-icon">♟</div>
+                                <h3>Member Management</h3>
+                                <p>View and manage club membership records.</p>
+                            </a>
+                        </div>
+                    {% endif %}
+
+                    {% if can_manage_events %}
+                        <div class="col-md-6 col-lg-4">
+                            <a href="{% url 'readALLevent' %}" class="dash-card">
+                                <div class="dash-icon">▦</div>
+                                <h3>Event Management</h3>
+                                <p>Organise and manage club events.</p>
+                            </a>
+                        </div>
+
+                        <div class="col-md-6 col-lg-4">
+                            <a href="{% url 'createevent' %}" class="dash-card">
+                                <div class="dash-icon">＋</div>
+                                <h3>Create Event</h3>
+                                <p>Add an event to the club calendar.</p>
+                            </a>
+                        </div>
+                    {% endif %}
+
+                    {% if can_manage_productions %}
+                        <div class="col-md-6 col-lg-4">
+                            <a href="{% url 'manage_productions' %}" class="dash-card">
+                                <div class="dash-icon">▶</div>
+                                <h3>Production Management</h3>
+                                <p>Manage productions, posters and videos.</p>
+                            </a>
+                        </div>
+                    {% endif %}
+
+                    {% if can_manage_tasks %}
+                        <div class="col-md-6 col-lg-4">
+                            <a href="{% url 'task_management' %}" class="dash-card">
+                                <div class="dash-icon">☷</div>
+                                <h3>Task Management</h3>
+                                <p>Assign tasks, set deadlines and monitor progress.</p>
+                            </a>
+                        </div>
+                    {% endif %}
+
+                    {% if can_manage_gallery %}
+                        <div class="col-md-6 col-lg-4"><a href="{% url 'manage_gallery' %}" class="dash-card"><div class="dash-icon">▧</div><h3>Gallery Management</h3><p>Upload, organise and publish club photographs.</p></a></div>
+                    {% endif %}
+                    {% if can_manage_auditions %}
+                        <div class="col-md-6 col-lg-4"><a href="{% url 'manage_auditions' %}" class="dash-card"><div class="dash-icon">🎭</div><h3>Audition Management</h3><p>Publish opportunities and manage audition listings.</p></a></div>
+                    {% endif %}
+                    {% if can_review_auditions %}
+                        <div class="col-md-6 col-lg-4"><a href="{% url 'audition_review_queue' %}" class="dash-card"><div class="dash-icon">✓</div><h3>Audition Applications</h3><p>Review applicants and record audition decisions.</p></a></div>
+                    {% endif %}
+                    {% if can_manage_announcements %}
+                        <div class="col-md-6 col-lg-4"><a href="{% url 'manage_announcements' %}" class="dash-card"><div class="dash-icon">✦</div><h3>Announcements</h3><p>Publish club news, notices and updates.</p></a></div>
+                    {% endif %}
+                    {% if can_view_activity_log %}
+                        <div class="col-md-6 col-lg-4"><a href="{% url 'activity_log' %}" class="dash-card"><div class="dash-icon">◷</div><h3>Activity Log</h3><p>Review recorded management activity.</p></a></div>
+                    {% endif %}
+
+                    {% if not can_review_applications and not can_manage_members and not can_manage_events and not can_manage_productions and not can_manage_tasks and not can_manage_gallery and not can_manage_auditions and not can_review_auditions and not can_manage_announcements and not can_view_activity_log %}
+                        <div class="col-12">
+                            <div class="dash-notice">
+                                <strong>Your committee appointment is active.</strong>
+                                <p class="mb-0 mt-2">
+                                    Your role-specific tools will appear here as the
+                                    relevant management modules become available.
+                                </p>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                </div>
+            </section>
+
+            <section class="dash-section">
+                <div class="dash-section-heading">
+                    <div>
+                        <h2>Your Membership</h2>
+                        <p>Your personal member portal and assigned responsibilities.</p>
+                    </div>
                 </div>
 
-                <div class="col-md-6 col-lg-4">
-                    <a href="{% url 'createmember' %}" class="dashboard-card">
-                        <div class="dashboard-icon">＋</div>
-                        <h3>Add a Member</h3>
-                        <p>Register a new member in the club directory.</p>
-                    </a>
-                </div>
+                <div class="row g-3">
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'membership_page' %}" class="dash-card">
+                            <div class="dash-icon">♟</div>
+                            <h3>My Membership Page</h3>
+                            <p>View your member profile and membership information.</p>
+                        </a>
+                    </div>
 
-                <div class="col-md-6 col-lg-4">
-                    <a href="{% url 'readALLevent' %}" class="dashboard-card">
-                        <div class="dashboard-icon">▦</div>
-                        <h3>Event Management</h3>
-                        <p>Create, publish, edit and manage club events.</p>
-                    </a>
-                </div>
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'my_tasks' %}" class="dash-card">
+                            <div class="dash-icon">✓</div>
+                            <h3>My Tasks</h3>
+                            <p>View your assigned tasks and update your progress.</p>
+                        </a>
+                    </div>
 
-                <div class="col-md-6 col-lg-4">
-                    <a href="{% url 'createevent' %}" class="dashboard-card">
-                        <div class="dashboard-icon">＋</div>
-                        <h3>Create an Event</h3>
-                        <p>Add a new event to the club calendar.</p>
-                    </a>
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'productions' %}" class="dash-card">
+                            <div class="dash-icon">▶</div>
+                            <h3>Club Productions</h3>
+                            <p>Explore the club's published creative work.</p>
+                        </a>
+                    </div>
                 </div>
+            </section>
 
-                <div class="col-md-6 col-lg-4">
-                    <a href="{% url 'manage_productions' %}" class="dashboard-card">
-                        <div class="dashboard-icon">▶</div>
-                        <h3>Production Management</h3>
-                        <p>Manage performances, videos, posters and productions.</p>
-                    </a>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <a href="{% url 'productions' %}" class="dashboard-card">
-                        <div class="dashboard-icon">✦</div>
-                        <h3>View Public Productions</h3>
-                        <p>See how published productions appear to visitors.</p>
-                    </a>
-                </div>
-
-            </div>
-
-            <h2 class="dashboard-section-title">
-                Upcoming Events
-            </h2>
-
-            {% for event in upcoming_events %}
-                <div class="dashboard-event">
-                    <h4>{{ event.title }}</h4>
-                    <p>
-                        {{ event.date }}
-                        {% if event.start_time %}
-                            · {{ event.start_time }}
-                        {% endif %}
-                        · {{ event.location }}
-                    </p>
-                </div>
-            {% empty %}
-                <div class="dashboard-empty">
-                    No upcoming published events at the moment.
-                </div>
-            {% endfor %}
+        <!-- ORDINARY USER DASHBOARD -->
 
         {% else %}
 
-            <!-- ORDINARY MEMBER DASHBOARD -->
+            <section class="dash-hero">
+                <div class="dash-eyebrow">Welcome to JKUAT Drama Club</div>
 
-            <div class="dashboard-hero">
-                <div class="dashboard-label" style="color: #e8c987;">
-                    JKUAT Drama Club
-                </div>
-
-                <h1>Welcome, {{ request.user.get_full_name|default:request.user.username }}!</h1>
+                <h1>Hello, {{ request.user.get_full_name|default:request.user.username }}!</h1>
 
                 <p>
-                    Your Drama Club space. Explore performances,
-                    discover events and stay connected.
+                    Discover our productions, explore upcoming events
+                    and find opportunities to become part of our creative community.
                 </p>
 
-                <div class="mt-4 d-flex flex-wrap gap-2">
-                    <a href="{% url 'event' %}" class="dashboard-btn">
+                <div class="dash-hero-actions">
+                    <a href="{% url 'event' %}" class="dash-button">
                         Explore Events
                     </a>
 
-                    <a href="{% url 'logout' %}" class="dashboard-btn-outline">
-                        Sign Out
-                    </a>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="dash-button dash-button-light">
+                            Sign Out
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="dash-section">
+                <div class="dash-section-heading">
+                    <div>
+                        <h2>Explore the Club</h2>
+                        <p>Discover what is happening at JKUAT Drama Club.</p>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'productions' %}" class="dash-card">
+                            <div class="dash-icon">▶</div>
+                            <h3>Our Productions</h3>
+                            <p>Explore performances and creative work.</p>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'event' %}" class="dash-card">
+                            <div class="dash-icon">▦</div>
+                            <h3>Club Events</h3>
+                            <p>Find upcoming performances and club activities.</p>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'auditions' %}" class="dash-card">
+                            <div class="dash-icon">🎭</div>
+                            <h3>Auditions</h3>
+                            <p>Explore open creative opportunities.</p>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'announcements' %}" class="dash-card">
+                            <div class="dash-icon">✦</div>
+                            <h3>News & Announcements</h3>
+                            <p>Read the latest club notices and updates.</p>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'gallery' %}" class="dash-card">
+                            <div class="dash-icon">▧</div>
+                            <h3>Gallery</h3>
+                            <p>Explore memories from our creative journey.</p>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'contacts' %}" class="dash-card">
+                            <div class="dash-icon">☎</div>
+                            <h3>Contact Us</h3>
+                            <p>Get in touch with the Drama Club team.</p>
+                        </a>
+                    </div>
+
+                </div>
+            </section>
+
+            {% if has_membership_access %}
+
+                <section class="dash-section">
+                    <div class="dash-section-heading">
+                        <div>
+                            <h2>Your Membership</h2>
+                            <p>Your private membership space.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6 col-lg-4">
+                            <a href="{% url 'membership_page' %}" class="dash-card">
+                                <div class="dash-icon">♟</div>
+                                <h3>My Membership Page</h3>
+                                <p>View your profile and membership information.</p>
+                            </a>
+                        </div>
+
+                        <div class="col-md-6 col-lg-4">
+                            <a href="{% url 'my_tasks' %}" class="dash-card">
+                                <div class="dash-icon">✓</div>
+                                <h3>My Tasks</h3>
+                                <p>View assigned responsibilities and update progress.</p>
+                            </a>
+                        </div>
+                        {% if not is_committee_member %}
+                        <div class="col-md-6 col-lg-4">
+                            <a href="{% url 'my_committee_application' %}" class="dash-card">
+                                <div class="dash-icon">♛</div><h3>Committee Applications</h3>
+                                <p>Track your leadership applications or apply for a position.</p>
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </section>
+
+            {% elif application %}
+
+                <section class="dash-section">
+                    <div class="dash-section-heading">
+                        <div>
+                            <h2>Membership Application</h2>
+                            <p>Check the progress of your application.</p>
+                        </div>
+                    </div>
+
+                    <div class="dash-notice">
+                        {% if application.status == "pending" %}
+                            <span class="dash-status">Pending Review</span>
+                            <p class="mt-3 mb-0">
+                                Your membership application has been received
+                                and is awaiting committee review.
+                            </p>
+                        {% elif application.status == "rejected" %}
+                            <span class="dash-status">Not Approved</span>
+                            <p class="mt-3 mb-2">
+                                Your application was not approved. Please review the committee feedback and contact the committee if you need clarification.
+                            </p>
+                            <a href="{% url 'membership_application' %}" class="dash-button">Submit a new application</a>
+                        {% else %}
+                            Your application status is:
+                            <strong>{{ application.get_status_display }}</strong>.
+                        {% endif %}
+                    </div>
+                </section>
+
+            {% else %}
+
+                <section class="dash-section">
+                    <div class="dash-section-heading">
+                        <div>
+                            <h2>Become a Member</h2>
+                            <p>Take the next step in your creative journey.</p>
+                        </div>
+                    </div>
+
+                    <div class="dash-notice">
+                        You have created an account but have not yet applied
+                        for club membership.
+
+                        <a href="{% url 'membership_application' %}">
+                            Apply for membership
+                        </a>
+                        to get started.
+                    </div>
+                </section>
+
+            {% endif %}
+
+        {% endif %}
+
+        <!-- UPCOMING EVENTS -->
+
+        <section class="dash-section">
+            <div class="dash-section-heading">
+                <div>
+                    <h2>Upcoming Events</h2>
+                    <p>Stay up to date with the club calendar.</p>
                 </div>
             </div>
-
-            <h2 class="dashboard-section-title">
-                Explore the Club
-            </h2>
-
-            <div class="row g-3">
-
-                <div class="col-md-6 col-lg-4">
-                    <a href="{% url 'productions' %}" class="dashboard-card">
-                        <div class="dashboard-icon">▶</div>
-                        <h3>Our Productions</h3>
-                        <p>Discover our performances and creative work.</p>
-                    </a>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <a href="{% url 'event' %}" class="dashboard-card">
-                        <div class="dashboard-icon">▦</div>
-                        <h3>Events & Auditions</h3>
-                        <p>Find upcoming events and opportunities to participate.</p>
-                    </a>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <a href="{% url 'gallery' %}" class="dashboard-card">
-                        <div class="dashboard-icon">▧</div>
-                        <h3>Gallery</h3>
-                        <p>Explore memories and moments from the club.</p>
-                    </a>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <a href="{% url 'contacts' %}" class="dashboard-card">
-                        <div class="dashboard-icon">☎</div>
-                        <h3>Contact the Club</h3>
-                        <p>Get in touch with the JKUAT Drama Club team.</p>
-                    </a>
-                </div>
-
-            </div>
-
-            <h2 class="dashboard-section-title">
-                Upcoming Events
-            </h2>
 
             {% for event in upcoming_events %}
-                <div class="dashboard-event">
-                    <h4>{{ event.title }}</h4>
+                <div class="dash-event">
+                    <h3>{{ event.title }}</h3>
                     <p>
                         {{ event.date }}
                         {% if event.start_time %}
                             · {{ event.start_time }}
                         {% endif %}
-                        · {{ event.location }}
+                        {% if event.location %}
+                            · {{ event.location }}
+                        {% endif %}
                     </p>
                 </div>
             {% empty %}
-                <div class="dashboard-empty">
-                    There are no upcoming published events right now.
-                    Please check again soon.
+                <div class="dash-notice">
+                    There are currently no upcoming published events.
+                    Check back soon for new activities.
                 </div>
             {% endfor %}
-
-        {% endif %}
+        </section>
 
     </div>
 </div>

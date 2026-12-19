@@ -1,38 +1,9 @@
-{% extends 'main.html' %}
+{% extends "main.html" %}
+{% block title %}Gallery | JKUAT Drama Club{% endblock %}
 {% block content %}
-
-
-
-<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
-
-  <div class="carousel-inner">
-    <div class="carousel-item active">
-      <img src="https://images.pexels.com/photos/2774556/pexels-photo-2774556.jpeg" class="d-block w-100" style="height: 350px; object-fit: cover;">
-    </div>
-
-    <div class="carousel-item">
-      <img src="https://images.pexels.com/photos/3689547/pexels-photo-3689547.jpeg" class="d-block w-100" style="height: 350px; object-fit: cover;">
-    </div>
-
-    <div class="carousel-item">
-      <img src="https://images.pexels.com/photos/2244441/pexels-photo-2244441.jpeg" class="d-block w-100" style="height: 350px; object-fit: cover;">
-    </div>
-  </div>
-  <div class="carousel-inner">
-    <div class="carousel-item active">
-      <img src="https://images.pexels.com/photos/2774556/pexels-photo-2774556.jpeg" class="d-block w-100" style="height: 350px; object-fit: cover;">
-    </div>
-
-
-  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
-      <span class="carousel-control-prev-icon"></span>
-  </button>
-
-  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
-      <span class="carousel-control-next-icon"></span>
-  </button>
-
-</div>
-
-    
-{% endblock %}
+<section class="content-hero"><div class="container"><span class="section-eyebrow">MOMENTS ON AND OFF STAGE</span><h1 class="display-4">The Gallery</h1><p>Rehearsals, performances, events and the people who bring every story to life.</p></div></section>
+<section class="site-section"><div class="container">
+<form method="get" class="gallery-filters mb-4"><label for="category">Explore by category</label><select id="category" name="category" class="form-select" onchange="this.form.submit()"><option value="">All moments</option>{% for value,label in categories %}<option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><noscript><button class="btn-gold mt-2">Filter</button></noscript></form>
+<div class="gallery-grid">{% for image in images %}<article class="gallery-card"><a href="{{ image.image.url }}" target="_blank" rel="noopener"><img src="{{ image.image.url }}" alt="{{ image.title }}" loading="lazy"></a><div class="gallery-card-caption"><span>{{ image.get_category_display }}</span><h2>{{ image.title }}</h2>{% if image.description %}<p>{{ image.description|truncatewords:20 }}</p>{% endif %}</div></article>{% empty %}<div class="empty-state"><h2>New memories are on the way.</h2><p>There are no published gallery images in this category yet.</p></div>{% endfor %}</div>
+{% if page_obj.paginator.num_pages > 1 %}<nav class="mt-5" aria-label="Gallery pages"><ul class="pagination justify-content-center">{% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}">Previous</a></li>{% endif %}<li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>{% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}">Next</a></li>{% endif %}</ul></nav>{% endif %}
+</div></section>{% endblock %}

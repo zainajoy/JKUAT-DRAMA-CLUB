@@ -1,0 +1,23 @@
+{% extends "main.html" %}
+{% block title %}Committee Management | JKUAT Drama Club{% endblock %}
+{% block content %}
+<section class="site-section" style="background:#f7f4f0;min-height:70vh;">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+      <div><span class="section-eyebrow">GOVERNANCE</span><h1 class="display-heading">Committee Management</h1><p class="text-muted">Manage active positions and preserve appointment history.</p></div>
+      <a class="btn-gold" href="{% url 'appoint_committee_member' %}">Appoint a Member</a>
+    </div>
+    <div class="table-responsive bg-white rounded-3 p-3 shadow-sm">
+      <table class="table align-middle">
+        <thead><tr><th>Member</th><th>Position</th><th>Start</th><th>End</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+        {% for item in appointments %}
+          <tr><td>{{ item.member.name }}</td><td>{{ item.get_position_display }}</td><td>{{ item.start_date|date:"d M Y" }}</td><td>{{ item.end_date|date:"d M Y"|default:"—" }}</td><td>{% if item.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-secondary">Ended</span>{% endif %}</td><td>{% if item.is_active %}<form method="post" action="{% url 'end_committee_appointment' item.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit">End appointment</button></form>{% else %}—{% endif %}</td></tr>
+        {% empty %}<tr><td colspan="6" class="text-center text-muted py-4">No committee appointments recorded yet.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="small text-muted mt-3">Each member may hold one active position, and each position may have one active holder. Appointment history is retained.</p>
+  </div>
+</section>
+{% endblock %}

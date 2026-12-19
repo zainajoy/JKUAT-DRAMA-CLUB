@@ -157,9 +157,18 @@
             and bring a story to life.
         </p>
 
-        <a href="{% url 'productions' %}" class="btn-outline-gold">
-            EXPLORE PRODUCTIONS
-        </a>
+        {% if recent_productions %}
+        <div class="row g-4 justify-content-center text-start mb-4">
+            {% for production in recent_productions %}
+            <div class="col-md-4"><article class="theatre-card h-100">
+                {% if production.poster %}<img src="{{ production.poster.url }}" alt="{{ production.title }}" class="img-fluid rounded mb-3" style="width:100%;height:230px;object-fit:cover;">{% endif %}
+                <h3>{{ production.title }}</h3><p>{{ production.category }}{% if production.production_date %} · {{ production.production_date|date:"d M Y" }}{% endif %}</p>
+                <a class="text-gold-link" href="{% url 'production_detail' production.pk %}">VIEW PRODUCTION</a>
+            </article></div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <a href="{% url 'productions' %}" class="btn-outline-gold">EXPLORE PRODUCTIONS</a>
 
     </div>
 </section>
@@ -177,12 +186,56 @@
             opportunities to participate.
         </p>
 
-        <a href="{% url 'event' %}" class="btn-gold">
-            VIEW CLUB EVENTS
-        </a>
+        {% if upcoming_events %}
+        <div class="row g-3 text-start mb-4">
+            {% for item in upcoming_events %}
+            <div class="col-md-4"><article class="theatre-card h-100"><h3>{{ item.title }}</h3><p>{{ item.date|date:"l, d F Y" }} · {{ item.location }}</p><span class="small text-uppercase">{{ item.get_status_display }}</span></article></div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <a href="{% url 'event' %}" class="btn-gold">VIEW CLUB EVENTS</a>
 
     </div>
 </section>
+
+<!-- CURRENT LEADERSHIP -->
+{% if leadership %}
+<section class="site-section">
+    <div class="container">
+        <span class="section-eyebrow text-center d-block">THE PEOPLE BEHIND THE STORIES</span>
+        <h2 class="section-title">Club Leadership</h2>
+        <p class="section-subtitle">Meet the team guiding the creative community.</p>
+        <div class="row g-4 justify-content-center">
+            {% for appointment in leadership %}
+            <div class="col-sm-6 col-lg-4">
+                <article class="theatre-card h-100">
+                    {% if appointment.member.photo %}
+                        <img src="{{ appointment.member.photo.url }}" alt="{{ appointment.member.name }}" class="img-fluid rounded mb-3" style="width:100%;height:260px;object-fit:cover;">
+                    {% endif %}
+                    <h3>{{ appointment.member.name }}</h3>
+                    <p>{{ appointment.get_position_display }}</p>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- AUDITIONS -->
+{% if upcoming_auditions %}
+<section class="site-section dark-section"><div class="container"><span class="section-eyebrow text-center d-block">STEP INTO THE SPOTLIGHT</span><h2 class="section-title">Auditions & Opportunities</h2><div class="row g-4">{% for audition in upcoming_auditions %}<div class="col-md-4"><article class="theatre-card h-100"><h3>{{ audition.title }}</h3><p>{{ audition.audition_date|date:"d M Y" }} · {{ audition.location|default:"Venue to be announced" }}</p><a href="{% url 'audition_detail' audition.pk %}" class="text-gold-link">VIEW OPPORTUNITY</a></article></div>{% endfor %}</div><div class="text-center mt-4"><a class="btn-outline-gold" href="{% url 'auditions' %}">ALL AUDITIONS</a></div></div></section>
+{% endif %}
+
+<!-- ANNOUNCEMENTS -->
+{% if recent_announcements %}
+<section class="site-section"><div class="container"><span class="section-eyebrow text-center d-block">THE LATEST FROM THE CLUB</span><h2 class="section-title">News & Announcements</h2><div class="row g-4">{% for item in recent_announcements %}<div class="col-md-4"><article class="theatre-card h-100"><span class="section-eyebrow">{{ item.get_category_display }}</span><h3>{{ item.title }}</h3><p>{{ item.summary|default:item.body|truncatewords:22 }}</p><a href="{% url 'announcement_detail' item.slug %}" class="text-gold-link">READ MORE</a></article></div>{% endfor %}</div><div class="text-center mt-4"><a class="btn-outline-gold" href="{% url 'announcements' %}">ALL ANNOUNCEMENTS</a></div></div></section>
+{% endif %}
+
+<!-- GALLERY HIGHLIGHTS -->
+{% if recent_gallery_images %}
+<section class="site-section dark-section"><div class="container"><span class="section-eyebrow text-center d-block">A LOOK BEHIND THE CURTAIN</span><h2 class="section-title">Moments We Share</h2><div class="gallery-grid gallery-grid-home">{% for image in recent_gallery_images %}<article class="gallery-card"><a href="{{ image.image.url }}" target="_blank" rel="noopener"><img src="{{ image.image.url }}" alt="{{ image.title }}" loading="lazy"></a><div class="gallery-card-caption"><h3>{{ image.title }}</h3></div></article>{% endfor %}</div><div class="text-center mt-4"><a class="btn-outline-gold" href="{% url 'gallery' %}">EXPLORE THE GALLERY</a></div></div></section>
+{% endif %}
 
 <!-- JOIN THE CLUB -->
 <section class="join-section">

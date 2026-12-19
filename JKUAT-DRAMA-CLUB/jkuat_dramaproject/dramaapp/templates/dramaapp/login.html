@@ -22,8 +22,9 @@
         {% endfor %}
     {% endif %}
 
-        <form action="#" method="POST">
+        <form method="POST">
             {% csrf_token %}
+            {% if form.errors %}<div role="alert" style="color:#a32626;margin-bottom:14px;">Your username or password was incorrect. Please try again.</div>{% endif %}
             <div class="form-group">
                 <label for="username">Username</label>
                 <input type="text" id="username" name="username" placeholder="Enter your username" required>
@@ -38,9 +39,8 @@
         </form>
 
         <div class="auth-footer">
-            <p>Don't have an account? <a href="{%url 'signup'%}">Sign Up</a></p>
-            <br>
-            <a href="#">Forgot Password?</a>
+            <p><a href="{% url 'password_reset' %}">Forgot your password?</a></p>
+            <p>Don't have an account? <a href="{% url 'signup' %}">Sign Up</a></p>
         </div>
     </div>
 

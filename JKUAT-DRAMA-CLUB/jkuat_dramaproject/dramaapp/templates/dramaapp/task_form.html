@@ -1,0 +1,49 @@
+{% extends "main.html" %}
+
+{% block title %}Assign a Task | JKUAT Drama Club{% endblock %}
+
+{% block extra_css %}
+<style>
+.task-form-page { background:#f7f5f0; min-height:75vh; padding:55px 0 80px; }
+.task-form-page h1 { font-family:'Cormorant Garamond',serif; font-size:3.5rem; color:#211b18; }
+.task-form-panel { background:#fff; border:1px solid #e9e3d9; border-radius:5px; padding:30px; max-width:760px; }
+.task-form-panel label { font-weight:600; margin-bottom:7px; }
+.task-form-panel input,.task-form-panel select,.task-form-panel textarea { width:100%; border:1px solid #ddd; border-radius:3px; padding:11px; margin-bottom:17px; }
+.task-form-panel button { background:#b18a43; color:#fff; border:0; border-radius:3px; padding:12px 22px; font-weight:600; }
+.task-form-panel button:hover { background:#947033; }
+.task-form-note { color:#777; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="task-form-page">
+    <div class="container">
+        <div class="mb-4">
+            <div class="text-uppercase small fw-bold" style="letter-spacing:2px;color:#a17b35;">Committee Workspace</div>
+            <h1>Assign a Task</h1>
+            <p class="task-form-note">Give a member a clear responsibility and deadline.</p>
+            <a href="{% url 'task_management' %}" class="text-decoration-none">← Back to Task Management</a>
+        </div>
+
+        <div class="task-form-panel">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                {% for field in form %}
+                    <div>
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.help_text %}
+                            <small class="d-block task-form-note mb-2">{{ field.help_text }}</small>
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <div class="text-danger small mb-2">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+                <button type="submit">Assign Task</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

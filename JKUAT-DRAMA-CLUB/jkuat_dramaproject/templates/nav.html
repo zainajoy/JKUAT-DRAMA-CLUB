@@ -1,115 +1,32 @@
-
 {% load static %}
-
 <nav class="navbar navbar-expand-xl site-navbar">
     <div class="container">
-
-        <!-- Club Branding -->
-        <a class="navbar-brand brand-name" href="{% url 'homepage' %}">
-            JKUAT DRAMA
-        </a>
-
-        <!-- Mobile Toggle -->
-        <button class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#clubNavbar"
-                aria-controls="clubNavbar"
-                aria-expanded="false"
-                aria-label="Toggle navigation">
-
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <!-- Navigation Links -->
+        <a class="navbar-brand brand-name" href="{% url 'root_homepage' %}">JKUAT DRAMA</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#clubNavbar" aria-controls="clubNavbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
         <div class="collapse navbar-collapse" id="clubNavbar">
-
             <ul class="navbar-nav ms-auto align-items-xl-center">
-
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'homepage' %}">
-                        Home
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'contacts' %}">
-                        About
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'productions' %}">
-                        Productions
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'event' %}">
-                        Events
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'gallery' %}">
-                        Gallery
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#">
-                        Auditions
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#">
-                        Membership
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'contacts' %}">
-                        Contact
-                    </a>
-                </li>
-
+                <li class="nav-item"><a class="nav-link" href="{% url 'root_homepage' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'contacts' %}">About & Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'productions' %}">Productions</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'event' %}">Events</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'auditions' %}">Auditions</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'gallery' %}">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'announcements' %}">News</a></li>
                 {% if user.is_authenticated %}
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'dashboard' %}">
-                            My Portal
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <form method="post" action="{% url 'logout' %}">
-                            {% csrf_token %}
-                            <button type="submit" class="btn-outline-gold ms-xl-2 mt-2 mt-xl-0">
-                                Log Out
-                            </button>
-                        </form>
-                    </li>
-
+                    <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Membership</a></li>
                 {% else %}
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'login' %}">
-                            Log In
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="btn-gold ms-xl-2 mt-2 mt-xl-0"
-                           href="{% url 'signup' %}">
-                            Join the Club
-                        </a>
-                    </li>
-
+                    <li class="nav-item"><a class="nav-link" href="{% url 'signup' %}">Membership</a></li>
                 {% endif %}
-
+                {% if user.is_authenticated %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">My Portal</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'notifications' %}">Notifications</a></li>
+                    <li class="nav-item"><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="btn-outline-gold ms-xl-2 mt-2 mt-xl-0">Log Out</button></form></li>
+                {% else %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Log In</a></li>
+                    <li class="nav-item"><a class="btn-gold ms-xl-2 mt-2 mt-xl-0" href="{% url 'signup' %}">Join the Club</a></li>
+                {% endif %}
             </ul>
-
         </div>
     </div>
 </nav>

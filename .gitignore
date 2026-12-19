@@ -1,30 +1,66 @@
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
+*.log
 
 # Virtual environments
-venv/
 .venv/
+venv/
 env/
 
-# Django
-*.log
-local_settings.py
-db.sqlite3
-db.sqlite3-journal
-media/
-
-# Environment variables and secrets
+# Secrets
 .env
 .env.*
 !.env.example
 
-# Static files collected for deployment
+# Databases and private data
+*.sqlite3
+*.sqlite3-journal
+*.db
+
+# Uploaded and generated files
+media/
+media_backup*/
 staticfiles/
 
-# Editors and operating systems
+# Backups and archives
+backups/
+**/backups/
+*backup*
+*.tar.gz
+*.zip
+*.before_hover_fix
+
+# Test output
+test-results.txt
+.pytest_cache/
+
+# Editors
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Duplicate and obsolete project copies
+/dramaapp/
+/static/
+/templates/
+/JKUAT-Drama-Club-Phase2-Complete/
+/JKUAT-DRAMA-CLUB/jkuat_dramaproject_before_update/
+
+# Additional duplicate project copies
+/JKUAT-DRAMA-CLUB/dramaapp/
+/JKUAT-DRAMA-CLUB/static/
+/JKUAT-DRAMA-CLUB/templates/
+**/views_backup.py
+**/*-backup.css
+
+# Accidental nested duplicate project copies
+/JKUAT-DRAMA-CLUB/jkuat_dramaproject/jkuat_dramaproject/dramaapp/
+/JKUAT-DRAMA-CLUB/jkuat_dramaproject/jkuat_dramaproject/jkuat_dramaproject/
+/JKUAT-DRAMA-CLUB/jkuat_dramaproject/settings.py
+/JKUAT-DRAMA-CLUB/jkuat_dramaproject/urls.py
+/JKUAT-DRAMA-CLUB/jkuat_dramaproject/wsgi.py
+/JKUAT-DRAMA-CLUB/jkuat_dramaproject/__init__.py
+/JKUAT-DRAMA-CLUB/jkuat_dramaproject/asgi.py
+/JKUAT-DRAMA-CLUB/manage.py

@@ -448,6 +448,19 @@
                                     </div>
 
                                 </div>
+                                {% if can_register_for_events and item.status == "upcoming" or can_register_for_events and item.status == "ongoing" %}
+                                    <div class="mt-3">
+                                        {% if item.id in registered_event_ids %}
+                                            <form method="post" action="{% url 'cancel_event_registration' item.pk %}">{% csrf_token %}<button class="btn btn-outline-light btn-sm" type="submit">Cancel registration</button></form>
+                                        {% else %}
+                                            <form method="post" action="{% url 'register_for_event' item.pk %}">{% csrf_token %}<button class="btn btn-outline-light btn-sm" type="submit">Register to attend</button></form>
+                                        {% endif %}
+                                    </div>
+                                {% elif user.is_authenticated %}
+                                    <p class="small mt-3">Approved members can register for this event from their account.</p>
+                                {% else %}
+                                    <p class="small mt-3"><a href="{% url 'login' %}">Sign in</a> as an approved member to register.</p>
+                                {% endif %}
 
                             </div>
                         </article>

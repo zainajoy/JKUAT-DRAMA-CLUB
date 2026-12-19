@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up - Agriconnect</title>
+    <title>Create Account | JKUAT Drama Club</title>
     <link rel="stylesheet" href="{%static 'css/login.css'%}">
 </head>
 <body>
@@ -15,8 +15,9 @@
             <h3>Create an Account</h3>
         </div>
 
-        <form action="#" method="POST">
+        <form method="POST" novalidate>
             {% csrf_token %}
+            {% if form.errors %}<div class="form-errors" role="alert">{{ form.errors }}</div>{% endif %}
             <div class="form-group">
                 <label for="username">Username</label>
                 <input type="text" id="username" name="username" required>

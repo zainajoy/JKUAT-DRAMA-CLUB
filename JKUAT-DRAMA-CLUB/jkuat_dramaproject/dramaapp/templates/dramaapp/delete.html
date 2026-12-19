@@ -115,7 +115,7 @@
                     JKUAT Drama Club Administration
                 </p>
 
-                <h2>Delete Member</h2>
+                <h2>Suspend Membership</h2>
                 <p class="mb-0 text-light">
                     Please review this action carefully.
                 </p>
@@ -124,7 +124,7 @@
             <div class="delete-body">
 
                 <p class="text-muted">
-                    You are about to permanently remove:
+                    You are about to suspend the membership of:
                 </p>
 
                 <div class="member-name">
@@ -137,8 +137,7 @@
 
                 <div class="warning-note">
                     <strong>Important:</strong>
-                    This action cannot be undone. The member's
-                    record will be permanently deleted from the database.
+                    This preserves the member account, profile and task history. Their membership access will be suspended, and any active committee appointment will end.
                 </div>
 
                 <form method="POST">
@@ -147,7 +146,7 @@
                     <div class="d-flex flex-wrap justify-content-center gap-3">
 
                         <button type="submit" class="btn-delete">
-                            Yes, Delete Member
+                            Yes, Suspend Membership
                         </button>
 
                         <a href="{% url 'readALLmember' %}"

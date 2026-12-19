@@ -1,0 +1,9 @@
+{% extends "main.html" %}
+{% block title %}Notifications | JKUAT Drama Club{% endblock %}
+{% block content %}
+<section class="container py-5">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><p class="text-uppercase small text-muted mb-1">Your account</p><h1>Notifications</h1><p class="text-muted">Updates about membership, committee applications, tasks and events.</p></div><span class="badge text-bg-dark">{{ unread_count }} unread</span></div>
+  {% for item in notifications %}<article class="card mb-3 border-0 shadow-sm"><div class="card-body d-flex justify-content-between gap-3 flex-wrap"><div><div class="small text-uppercase text-muted">{{ item.get_category_display }} · {{ item.created_at|date:"d M Y, g:i A" }}</div><h2 class="h5 mt-2">{{ item.title }}</h2><p class="mb-0">{{ item.message }}</p></div><div class="d-flex align-items-center gap-2">{% if item.target_url %}<a class="btn btn-outline-dark btn-sm" href="{{ item.target_url }}">Open</a>{% endif %}{% if not item.read_at %}<form method="post" action="{% url 'mark_notification_read' item.pk %}">{% csrf_token %}<button class="btn btn-dark btn-sm" type="submit">Mark read</button></form>{% else %}<span class="badge text-bg-light">Read</span>{% endif %}</div></div></article>{% empty %}<div class="alert alert-light border">You don't have any notifications yet.</div>{% endfor %}
+  <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary mt-3">Back to dashboard</a>
+</section>
+{% endblock %}

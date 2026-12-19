@@ -228,12 +228,17 @@
                     </p>
                 </div>
 
-                <input
-                    type="text"
-                    id="memberSearch"
-                    class="form-control member-search"
-                    placeholder="Search members..."
-                >
+                <div class="d-flex flex-wrap gap-2">
+                    <form method="get" class="d-flex flex-wrap gap-2">
+                        <input type="search" name="q" value="{{ search_query }}" class="form-control member-search" placeholder="Search name, reg no., course...">
+                        <select name="status" class="form-select" aria-label="Filter by membership status">
+                            <option value="">All statuses</option>
+                            {% for value,label in membership_status_choices %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+                        </select>
+                        <button class="btn btn-dark" type="submit">Filter</button>
+                    </form>
+                    <a class="btn btn-outline-dark" href="{% url 'export_members_csv' %}">Export CSV</a>
+                </div>
             </div>
 
             <div class="table-responsive">
@@ -278,17 +283,17 @@
 
                             <td>
                                 <a
-                                    href="{% url 'updatemember' member.registrationnumber %}"
+                                    href="{% url 'updatemember' member.pk %}"
                                     class="action-btn edit-btn"
                                 >
                                     Edit
                                 </a>
 
                                 <a
-                                    href="{% url 'deletemember' member.registrationnumber %}"
+                                    href="{% url 'deletemember' member.pk %}"
                                     class="action-btn delete-btn"
                                 >
-                                    Delete
+                                    Suspend
                                 </a>
                             </td>
                         </tr>
@@ -323,35 +328,7 @@
     </div>
 </div>
 
-<script>
-    const searchInput = document.getElementById("memberSearch");
-    const memberRows = document.querySelectorAll(
-        "#membersTable tbody tr"
-    );
-    const noResults = document.getElementById("noSearchResults");
 
-    searchInput.addEventListener("input", function () {
-        const searchValue = this.value.toLowerCase().trim();
-        let visibleCount = 0;
-
-        memberRows.forEach(function (row) {
-            const matches = row.textContent
-                .toLowerCase()
-                .includes(searchValue);
-
-            row.style.display = matches ? "" : "none";
-
-            if (matches) {
-                visibleCount++;
-            }
-        });
-
-        noResults.style.display =
-            visibleCount === 0 && memberRows.length > 0
-                ? "block"
-                : "none";
-    });
-</script>
 
 {% endblock %}
 

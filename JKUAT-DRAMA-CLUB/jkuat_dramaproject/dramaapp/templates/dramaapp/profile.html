@@ -1,0 +1,68 @@
+
+{% extends "main.html" %}
+
+{% block title %}My Profile | JKUAT Drama Club{% endblock %}
+
+{% block content %}
+
+<section class="site-section">
+    <div class="container content-narrow">
+
+        <div class="mb-4">
+            <span class="section-eyebrow">YOUR ACCOUNT</span>
+            <h1 class="section-title text-start">My Profile</h1>
+            <p style="color: #C9C0B2;">
+                Manage your personal account information and club profile.
+            </p>
+        </div>
+
+        <form method="post"
+              enctype="multipart/form-data"
+              class="form-panel">
+
+            {% csrf_token %}
+
+            {% if user_form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ user_form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <h2>Account details</h2>
+            <p>Update your account information below.</p>
+
+            {{ user_form.as_p }}
+
+            {% if member_form %}
+                <hr class="my-4">
+
+                <h2>Club profile</h2>
+                <p>Update the information associated with your club membership.</p>
+
+                {% if member_form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ member_form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {{ member_form.as_p }}
+            {% endif %}
+
+            <div class="mt-4">
+                <button class="btn-gold" type="submit">
+                    Save profile
+                </button>
+            </div>
+
+        </form>
+
+        <div class="mt-4 mb-5">
+            <a href="{% url 'password_change' %}">
+                Change your password
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

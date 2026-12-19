@@ -1,0 +1,238 @@
+
+{% extends "main.html" %}
+
+{% block title %}Membership Applications | JKUAT Drama Club{% endblock %}
+
+{% block extra_css %}
+<style>
+    .committee-page {
+        max-width: 1150px;
+        margin: 0 auto;
+        padding: 45px 20px 70px;
+    }
+
+    .committee-heading {
+        margin-bottom: 32px;
+    }
+
+    .committee-eyebrow {
+        color: #9a7130;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .committee-heading h1 {
+        color: #321019;
+        font-family: Georgia, serif;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        margin: 10px 0;
+    }
+
+    .committee-heading p {
+        color: #756b68;
+        max-width: 650px;
+        line-height: 1.7;
+    }
+
+    .application-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .application-count {
+        color: #321019;
+        font-weight: 600;
+    }
+
+    .application-card {
+        background: #fff;
+        border: 1px solid #e9e1dc;
+        border-radius: 10px;
+        padding: 23px;
+        margin-bottom: 16px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .application-card:hover {
+        border-color: #b18a45;
+        box-shadow: 0 5px 18px rgba(50, 16, 25, 0.07);
+    }
+
+    .application-card h3 {
+        color: #321019;
+        font-family: Georgia, serif;
+        font-size: 1.3rem;
+        margin-bottom: 7px;
+    }
+
+    .application-meta {
+        color: #766d69;
+        font-size: 0.9rem;
+        line-height: 1.8;
+    }
+
+    .application-type {
+        display: inline-block;
+        background: #f4eee8;
+        color: #641d30;
+        border-radius: 30px;
+        padding: 5px 12px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .application-date {
+        color: #887d77;
+        font-size: 0.82rem;
+    }
+
+    .review-button {
+        display: inline-block;
+        background: #641d30;
+        color: #fff;
+        text-decoration: none;
+        padding: 10px 19px;
+        border-radius: 5px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: background-color 0.2s ease;
+    }
+
+    .review-button:hover {
+        background: #321019;
+        color: #fff;
+    }
+
+    .empty-applications {
+        background: #fff;
+        border: 1px dashed #cfc2b9;
+        border-radius: 10px;
+        padding: 55px 20px;
+        text-align: center;
+    }
+
+    .empty-applications h3 {
+        color: #321019;
+        font-family: Georgia, serif;
+        margin-bottom: 10px;
+    }
+
+    .empty-applications p {
+        color: #766d69;
+        margin: 0;
+    }
+
+    @media (max-width: 600px) {
+        .committee-page {
+            padding: 30px 15px 50px;
+        }
+
+        .application-card {
+            padding: 18px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="committee-page">
+
+    <div class="committee-heading">
+        <span class="committee-eyebrow">Committee Workspace</span>
+        <h1>Membership Applications</h1>
+        <p>
+            Review applications from students and external creatives
+            who would like to become part of the JKUAT Drama Club.
+        </p>
+    </div>
+
+    <div class="application-summary">
+        <div class="application-count">
+            {{ applications|length }} pending application{{ applications|length|pluralize }}
+        </div>
+    </div>
+
+    {% for application in applications %}
+        <article class="application-card">
+
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+
+                    <span class="application-type">
+                        {{ application.get_applicant_type_display }}
+                    </span>
+
+                    <h3>{{ application.full_name }}</h3>
+
+                    <div class="application-meta">
+                        <div>
+                            <strong>Email:</strong>
+                            {{ application.email }}
+                        </div>
+
+                        <div>
+                            <strong>Phone:</strong>
+                            {{ application.phone_number }}
+                        </div>
+
+                        {% if application.applicant_type == "student" %}
+                            <div>
+                                <strong>Registration number:</strong>
+                                {{ application.registration_number }}
+                            </div>
+                            <div>
+                                <strong>Course:</strong>
+                                {{ application.course }}
+                            </div>
+                            <div>
+                                <strong>Department:</strong>
+                                {{ application.department }}
+                            </div>
+                        {% else %}
+                            <div>
+                                <strong>Creative area:</strong>
+                                {{ application.creative_area }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="application-date mt-3">
+                        Submitted:
+                        {{ application.submitted_at|date:"d M Y, H:i" }}
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                    <a
+                        href="{% url 'review_membership_application' application.pk %}"
+                        class="review-button"
+                    >
+                        Review application
+                    </a>
+                </div>
+            </div>
+
+        </article>
+
+    {% empty %}
+
+        <div class="empty-applications">
+            <h3>No pending applications</h3>
+            <p>
+                There are currently no membership applications waiting
+                for committee review.
+            </p>
+        </div>
+
+    {% endfor %}
+
+</section>
+{% endblock %}

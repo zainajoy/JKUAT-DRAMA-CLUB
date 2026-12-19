@@ -1,0 +1,416 @@
+
+{% extends "main.html" %}
+
+{% block title %}Review Membership Application | JKUAT Drama Club{% endblock %}
+
+{% block extra_css %}
+<style>
+    .review-page {
+        max-width: 950px;
+        margin: 0 auto;
+        padding: 45px 20px 70px;
+    }
+
+    .review-heading {
+        margin-bottom: 30px;
+    }
+
+    .review-eyebrow {
+        color: #9a7130;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .review-heading h1 {
+        color: #321019;
+        font-family: Georgia, serif;
+        font-size: clamp(2rem, 4vw, 2.7rem);
+        margin: 10px 0;
+    }
+
+    .review-heading p {
+        color: #766d69;
+    }
+
+    .review-card {
+        background: #fff;
+        border: 1px solid #e9e1dc;
+        border-radius: 10px;
+        padding: 28px;
+        margin-bottom: 22px;
+    }
+
+    .review-card h2 {
+        color: #641d30;
+        font-family: Georgia, serif;
+        font-size: 1.35rem;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #eee6df;
+        margin-bottom: 20px;
+    }
+
+    .detail-label {
+        color: #887d77;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        margin-bottom: 4px;
+    }
+
+    .detail-value {
+        color: #321019;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+        margin-bottom: 18px;
+    }
+
+    .status-badge {
+        display: inline-block;
+        background: #f4eee8;
+        color: #641d30;
+        border-radius: 30px;
+        padding: 6px 13px;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .review-notes {
+        width: 100%;
+        min-height: 130px;
+        border: 1px solid #d9cec6;
+        border-radius: 6px;
+        padding: 13px;
+        color: #321019;
+        resize: vertical;
+    }
+
+    .review-notes:focus {
+        outline: none;
+        border-color: #9a7130;
+        box-shadow: 0 0 0 3px rgba(154, 113, 48, 0.12);
+    }
+
+    .verification-box {
+        background: #faf7f2;
+        border: 1px solid #e5d8c5;
+        border-radius: 7px;
+        padding: 16px;
+        color: #321019;
+        line-height: 1.6;
+    }
+
+    .verification-box .form-check-input {
+        border-color: #9a7130;
+    }
+
+    .verification-box .form-check-input:checked {
+        background-color: #641d30;
+        border-color: #641d30;
+    }
+
+    .approve-button,
+    .reject-button {
+        border: none;
+        border-radius: 5px;
+        padding: 12px 22px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+    .approve-button {
+        background: #641d30;
+        color: #fff;
+    }
+
+    .approve-button:hover {
+        background: #321019;
+    }
+
+    .reject-button {
+        background: #eee8e5;
+        color: #641d30;
+    }
+
+    .reject-button:hover {
+        background: #e1d5cf;
+    }
+
+    .review-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    .back-link {
+        display: inline-block;
+        color: #641d30;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 22px;
+    }
+
+    .back-link:hover {
+        color: #9a7130;
+    }
+
+    .reviewed-notice {
+        background: #f4eee8;
+        border-left: 4px solid #9a7130;
+        border-radius: 5px;
+        padding: 17px;
+        color: #321019;
+    }
+
+    @media (max-width: 600px) {
+        .review-page {
+            padding: 30px 15px 50px;
+        }
+
+        .review-card {
+            padding: 19px;
+        }
+
+        .review-actions button {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="review-page">
+
+    <a href="{% url 'membership_applications_review' %}" class="back-link">
+        &larr; Back to applications
+    </a>
+
+    <div class="review-heading">
+        <span class="review-eyebrow">Committee Workspace</span>
+        <h1>Application Review</h1>
+        <p>
+            Review the applicant's information before making a decision.
+        </p>
+    </div>
+
+    <!-- APPLICATION STATUS -->
+    <div class="review-card">
+        <h2>Application status</h2>
+
+        <span class="status-badge">
+            {{ application.get_status_display }}
+        </span>
+
+        <p class="text-muted mt-3 mb-0">
+            Submitted on
+            {{ application.submitted_at|date:"d M Y, H:i" }}
+        </p>
+    </div>
+
+    <!-- APPLICANT INFORMATION -->
+    <div class="review-card">
+        <h2>Applicant information</h2>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="detail-label">Full name</div>
+                <div class="detail-value">
+                    {{ application.full_name }}
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="detail-label">Applicant category</div>
+                <div class="detail-value">
+                    {{ application.get_applicant_type_display }}
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="detail-label">Email address</div>
+                <div class="detail-value">
+                    {{ application.email }}
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="detail-label">Phone number</div>
+                <div class="detail-value">
+                    {{ application.phone_number }}
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="detail-label">Account username</div>
+                <div class="detail-value">
+                    {{ application.applicant.username }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STUDENT INFORMATION -->
+    {% if application.applicant_type == "student" %}
+        <div class="review-card">
+            <h2>Student information</h2>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="detail-label">
+                        Registration number
+                    </div>
+                    <div class="detail-value">
+                        {{ application.registration_number }}
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-label">Course</div>
+                    <div class="detail-value">
+                        {{ application.course }}
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-label">Department</div>
+                    <div class="detail-value">
+                        {{ application.department }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+
+        <!-- EXTERNAL CREATIVE INFORMATION -->
+        <div class="review-card">
+            <h2>Creative information</h2>
+
+            <div class="detail-label">Creative area</div>
+            <div class="detail-value">
+                {{ application.creative_area }}
+            </div>
+        </div>
+
+    {% endif %}
+
+    <!-- REASON FOR JOINING -->
+    <div class="review-card">
+        <h2>Reason for joining</h2>
+
+        <div class="detail-value">
+            {{ application.reason_for_joining|linebreaks }}
+        </div>
+    </div>
+
+    <!-- COMMITTEE REVIEW -->
+    {% if application.status == "pending" %}
+
+        <div class="review-card">
+            <h2>Committee decision</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label for="review_notes" class="detail-label">
+                    Review notes
+                </label>
+
+                <textarea
+                    name="review_notes"
+                    id="review_notes"
+                    class="review-notes"
+                    placeholder="Enter verification observations or reasons for your decision..."
+                ></textarea>
+
+                {% if application.applicant_type == "student" %}
+                    <div class="verification-box mt-3 mb-3">
+                        <div class="form-check">
+                            <input
+                                type="checkbox"
+                                name="identity_verified"
+                                id="identity_verified"
+                                value="yes"
+                                class="form-check-input"
+                                required
+                            >
+
+                            <label
+                                for="identity_verified"
+                                class="form-check-label"
+                            >
+                                I confirm that I have checked the applicant's
+                                identity, registration number, course and
+                                department against official JKUAT records.
+                            </label>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <div class="review-actions">
+
+                    <button
+                        type="submit"
+                        name="action"
+                        value="approve"
+                        class="approve-button"
+                    >
+                        Approve application
+                    </button>
+
+                    <button
+                        type="submit"
+                        name="action"
+                        value="reject"
+                        class="reject-button"
+                        onclick="return confirm('Are you sure you want to reject this application?');"
+                    >
+                        Reject application
+                    </button>
+
+                </div>
+            </form>
+        </div>
+
+    {% else %}
+
+        <!-- PREVIOUS REVIEW DETAILS -->
+        <div class="reviewed-notice">
+            <strong>
+                This application has already been reviewed.
+            </strong>
+
+            <p class="mb-1 mt-2">
+                Decision:
+                {{ application.get_status_display }}
+            </p>
+
+            {% if application.reviewed_by %}
+                <p class="mb-1">
+                    Reviewed by:
+                    {{ application.reviewed_by.username }}
+                </p>
+            {% endif %}
+
+            {% if application.reviewed_at %}
+                <p class="mb-1">
+                    Reviewed on:
+                    {{ application.reviewed_at|date:"d M Y, H:i" }}
+                </p>
+            {% endif %}
+
+            {% if application.review_notes %}
+                <p class="mb-0 mt-2">
+                    Notes: {{ application.review_notes }}
+                </p>
+            {% endif %}
+        </div>
+
+    {% endif %}
+
+</section>
+{% endblock %}

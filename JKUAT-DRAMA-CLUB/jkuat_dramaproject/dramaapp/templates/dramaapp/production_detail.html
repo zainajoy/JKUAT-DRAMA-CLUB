@@ -1,0 +1,114 @@
+
+{% extends "main.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="production-detail-page">
+
+    <div class="container py-5">
+
+        <a href="{% url 'productions' %}" class="production-back-link">
+            <i class="bi bi-arrow-left"></i> Back to Productions
+        </a>
+
+        <div class="row g-5 align-items-start mt-3">
+
+            <div class="col-lg-7">
+                {% if production.poster %}
+                    <div class="production-detail-poster">
+                        <img src="{{ production.poster.url }}"
+                             alt="{{ production.title }}">
+                    </div>
+                {% else %}
+                    <div class="production-detail-placeholder">
+                        <i class="bi bi-mask"></i>
+                        <span>JKUAT DRAMA CLUB</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="col-lg-5">
+                <div class="production-detail-information">
+
+                    <span class="production-detail-category">
+                        {{ production.category }}
+                    </span>
+
+                    <h1>{{ production.title }}</h1>
+
+                    {% if production.production_date %}
+                        <p class="production-detail-date">
+                            <i class="bi bi-calendar-event"></i>
+                            {{ production.production_date|date:"F j, Y" }}
+                        </p>
+                    {% endif %}
+
+                    <div class="production-detail-divider"></div>
+
+                    <h5>About this production</h5>
+
+                    <div class="production-detail-description">
+                        {{ production.description|linebreaks }}
+                    </div>
+
+                    {% if production.video_url %}
+                        <a href="{{ production.video_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn production-video-button">
+                            <i class="bi bi-play-circle"></i>
+                            Watch Production
+                        </a>
+                    {% endif %}
+
+                </div>
+            </div>
+
+        </div>
+
+        {% if related_productions %}
+            <section class="related-productions mt-5 pt-5">
+
+                <div class="section-heading mb-4">
+                    <span>EXPLORE MORE</span>
+                    <h2>Related Productions</h2>
+                </div>
+
+                <div class="row g-4">
+
+                    {% for item in related_productions %}
+                        <div class="col-md-4">
+
+                            <a href="{% url 'production_detail' item.pk %}"
+                               class="related-production-card">
+
+                                {% if item.poster %}
+                                    <img src="{{ item.poster.url }}"
+                                         alt="{{ item.title }}">
+                                {% else %}
+                                    <div class="related-production-placeholder">
+                                        <i class="bi bi-mask"></i>
+                                    </div>
+                                {% endif %}
+
+                                <div class="related-production-info">
+                                    <span>{{ item.category }}</span>
+                                    <h4>{{ item.title }}</h4>
+                                </div>
+
+                            </a>
+
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            </section>
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

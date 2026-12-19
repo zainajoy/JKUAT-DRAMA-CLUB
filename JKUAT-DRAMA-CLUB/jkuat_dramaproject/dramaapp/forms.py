@@ -9,13 +9,55 @@ from .models import (
     Event,
     Production,
     MembershipApplication,
+    MemberTask,
+    CommitteeAppointment,
+    GalleryImage,
+    Audition,
+    AuditionApplication,
+    Announcement,
+    CommitteeApplication,
 )
 
 
 class memberForm(ModelForm):
+    """Safe profile editor: approval, payment and account links stay protected."""
     class Meta:
         model = Member
-        fields = "__all__"
+        fields = [
+            "name", "registrationnumber", "course", "department",
+            "creative_area", "biography", "photo", "phonenumber",
+        ]
+
+    def clean_registrationnumber(self):
+        value = (self.cleaned_data.get("registrationnumber") or "").strip()
+        if getattr(self.instance, "applicant_type", "student") == "external":
+            return None
+        return value or None
+
+
+class CommitteeAppointmentForm(ModelForm):
+    class Meta:
+        model = CommitteeAppointment
+        fields = ["member", "position", "start_date", "end_date", "notes"]
+        widgets = {
+            "start_date": forms.DateInput(attrs={"type": "date"}),
+            "end_date": forms.DateInput(attrs={"type": "date"}),
+            "notes": forms.Textarea(attrs={"rows": 3}),
+        }
+
+    def clean(self):
+        cleaned = super().clean()
+        start = cleaned.get("start_date")
+        end = cleaned.get("end_date")
+        if start and end and end < start:
+            self.add_error("end_date", "The end date cannot be earlier than the start date.")
+        return cleaned
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["member"].queryset = Member.objects.filter(
+            membership_status__in=["approved", "active"]
+        ).order_by("name")
 
 
 class eventForm(ModelForm):
@@ -96,6 +138,12 @@ class SignUpForm(UserCreationForm):
     class Meta:
         model = User
         fields = ("username", "email")
+
+    def clean_email(self):
+        email = self.cleaned_data["email"].strip().lower()
+        if User.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError("An account with this email address already exists.")
+        return email
 
 
 class MembershipApplicationForm(ModelForm):
@@ -191,6 +239,9 @@ class MembershipApplicationForm(ModelForm):
                 )
 
         elif applicant_type == "external":
+            cleaned_data["registration_number"] = ""
+            cleaned_data["course"] = ""
+            cleaned_data["department"] = ""
             if not cleaned_data.get("creative_area"):
                 self.add_error(
                     "creative_area",
@@ -198,3 +249,180 @@ class MembershipApplicationForm(ModelForm):
                 )
 
         return cleaned_data
+
+
+class MemberTaskForm(ModelForm):
+
+    class Meta:
+        model = MemberTask
+
+        fields = [
+            "member",
+            "title",
+            "description",
+            "priority",
+            "due_date",
+        ]
+
+        widgets = {
+            "title": forms.TextInput(attrs={
+                "placeholder": "Enter task title",
+            }),
+            "description": forms.Textarea(attrs={
+                "rows": 5,
+                "placeholder": "Describe the responsibility and expected outcome...",
+            }),
+            "due_date": forms.DateInput(attrs={
+                "type": "date",
+            }),
+        }
+
+        labels = {
+            "member": "Assign to member",
+            "title": "Task title",
+            "description": "Task description",
+            "priority": "Priority",
+            "due_date": "Deadline",
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields["member"].queryset = Member.objects.filter(
+            membership_status__in=["approved", "active"]
+        ).order_by("name")
+
+
+class UserProfileForm(forms.ModelForm):
+    email = forms.EmailField(required=True, widget=forms.EmailInput(attrs={"class": "form-control"}))
+
+    class Meta:
+        model = User
+        fields = ["first_name", "last_name", "email"]
+        widgets = {
+            "first_name": forms.TextInput(attrs={"class": "form-control"}),
+            "last_name": forms.TextInput(attrs={"class": "form-control"}),
+            "email": forms.EmailInput(attrs={"class": "form-control"}),
+        }
+
+    def clean_email(self):
+        email = self.cleaned_data["email"].strip().lower()
+        if User.objects.exclude(pk=self.instance.pk).filter(email__iexact=email).exists():
+            raise forms.ValidationError("This email address is already in use.")
+        return email
+
+
+class MemberProfileForm(forms.ModelForm):
+    class Meta:
+        model = Member
+        fields = ["name", "phonenumber", "creative_area", "biography", "photo"]
+        widgets = {
+            "name": forms.TextInput(attrs={"class": "form-control"}),
+            "phonenumber": forms.TextInput(attrs={"class": "form-control"}),
+            "creative_area": forms.TextInput(attrs={"class": "form-control"}),
+            "biography": forms.Textarea(attrs={"class": "form-control", "rows": 4}),
+        }
+
+
+class GalleryImageForm(forms.ModelForm):
+    class Meta:
+        model = GalleryImage
+        fields = ["title", "image", "category", "description", "captured_on", "is_published"]
+        widgets = {
+            "description": forms.Textarea(attrs={"rows": 3}),
+            "captured_on": forms.DateInput(attrs={"type": "date"}),
+        }
+
+    def clean_image(self):
+        image = self.cleaned_data.get("image")
+        if image and image.size > 10 * 1024 * 1024:
+            raise forms.ValidationError("Please upload an image smaller than 10 MB.")
+        return image
+
+
+class AuditionForm(forms.ModelForm):
+    class Meta:
+        model = Audition
+        fields = ["title", "description", "roles_available", "location", "audition_date", "start_time", "end_time", "application_deadline", "contact_email", "is_published"]
+        widgets = {
+            "description": forms.Textarea(attrs={"rows": 5}),
+            "roles_available": forms.Textarea(attrs={"rows": 3}),
+            "audition_date": forms.DateInput(attrs={"type": "date"}),
+            "start_time": forms.TimeInput(attrs={"type": "time"}),
+            "end_time": forms.TimeInput(attrs={"type": "time"}),
+            "application_deadline": forms.DateTimeInput(format="%Y-%m-%dT%H:%M", attrs={"type": "datetime-local"}),
+        }
+
+    def clean(self):
+        cleaned = super().clean()
+        start, end = cleaned.get("start_time"), cleaned.get("end_time")
+        if start and end and end <= start:
+            self.add_error("end_time", "The end time must be after the start time.")
+        return cleaned
+
+
+class AuditionApplicationForm(forms.ModelForm):
+    class Meta:
+        model = AuditionApplication
+        fields = ["full_name", "email", "phone_number", "applicant_type", "registration_number", "course", "department", "role_applied_for", "experience", "availability", "motivation", "portfolio_url"]
+        widgets = {
+            "experience": forms.Textarea(attrs={"rows": 3}),
+            "availability": forms.Textarea(attrs={"rows": 3}),
+            "motivation": forms.Textarea(attrs={"rows": 4}),
+        }
+
+    def clean(self):
+        cleaned = super().clean()
+        applicant_type = cleaned.get("applicant_type")
+        if applicant_type == "student":
+            for field in ("registration_number", "course", "department"):
+                if not cleaned.get(field):
+                    self.add_error(field, "This field is required for JKUAT students.")
+        elif applicant_type == "external":
+            cleaned["registration_number"] = ""
+            cleaned["course"] = ""
+            cleaned["department"] = ""
+        return cleaned
+
+
+class AuditionApplicationReviewForm(forms.ModelForm):
+    class Meta:
+        model = AuditionApplication
+        fields = ["status", "review_notes"]
+        widgets = {"review_notes": forms.Textarea(attrs={"rows": 4})}
+
+
+class AnnouncementForm(forms.ModelForm):
+    class Meta:
+        model = Announcement
+        fields = ["title", "summary", "body", "image", "category", "is_published", "is_pinned", "publish_at", "expires_at"]
+        widgets = {
+            "summary": forms.TextInput(attrs={"maxlength": 280}),
+            "body": forms.Textarea(attrs={"rows": 7}),
+            "publish_at": forms.DateTimeInput(format="%Y-%m-%dT%H:%M", attrs={"type": "datetime-local"}),
+            "expires_at": forms.DateTimeInput(format="%Y-%m-%dT%H:%M", attrs={"type": "datetime-local"}),
+        }
+
+    def clean(self):
+        cleaned = super().clean()
+        start, end = cleaned.get("publish_at"), cleaned.get("expires_at")
+        if start and end and end <= start:
+            self.add_error("expires_at", "Expiry must be after the publication date.")
+        return cleaned
+
+
+class CommitteeApplicationForm(forms.ModelForm):
+    class Meta:
+        model = CommitteeApplication
+        fields = ["position", "statement", "experience"]
+        widgets = {
+            "statement": forms.Textarea(attrs={"rows": 6, "placeholder": "Describe your vision, strengths and why you are suitable."}),
+            "experience": forms.Textarea(attrs={"rows": 4, "placeholder": "Relevant club, leadership, theatre or community experience (optional)."}),
+        }
+
+
+class CommitteeApplicationReviewForm(forms.ModelForm):
+    class Meta:
+        model = CommitteeApplication
+        fields = ["review_notes"]
+        widgets = {"review_notes": forms.Textarea(attrs={"rows": 4})}
