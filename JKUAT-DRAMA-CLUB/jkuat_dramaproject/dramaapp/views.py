@@ -449,7 +449,7 @@ def deleteEvent(request, pk):
 # ============================================================
 def signup(request):
     if request.user.is_authenticated:
-        return redirect("dashboard")
+        return redirect("root_homepage")
 
     if request.method == "POST":
         form = SignUpForm(request.POST)
@@ -469,7 +469,7 @@ def signup(request):
                 "Welcome to JKUAT Drama Club!",
             )
 
-            return redirect("dashboard")
+            return redirect("root_homepage")
 
     else:
         form = SignUpForm()
@@ -489,7 +489,6 @@ def logout_view(request):
 # ============================================================
 # MEMBERSHIP APPLICATIONS
 # ============================================================
-
 @login_required(login_url="login")
 def membership_application(request):
     existing_application = MembershipApplication.objects.filter(
@@ -498,13 +497,7 @@ def membership_application(request):
     ).first()
 
     if existing_application:
-        messages.info(
-            request,
-            "You already have a membership application. "
-            "You can check its status on your dashboard.",
-        )
-
-        return redirect("dashboard")
+        return redirect("membership_application_submitted")
 
     if request.method == "POST":
         form = MembershipApplicationForm(request.POST)
@@ -519,13 +512,39 @@ def membership_application(request):
             application.reviewed_at = None
 
             application.save()
-            notify_user(request.user, "Membership application received", "Your application has been submitted and is awaiting committee review.", "membership", reverse("dashboard"))
-            reviewers = User.objects.filter(is_staff=True, is_active=True)
-            for appointment in CommitteeAppointment.objects.filter(is_active=True).select_related("member__user"):
-                if appointment.has_permission("review_applications") and appointment.member.user_id:
-                    reviewers = reviewers | User.objects.filter(pk=appointment.member.user_id)
+
+            notify_user(
+                request.user,
+                "Membership application received",
+                "Your application has been submitted and is awaiting committee review.",
+                "membership",
+                reverse("membership_application_submitted"),
+            )
+
+            reviewers = User.objects.filter(
+                is_staff=True,
+                is_active=True,
+            )
+
+            for appointment in CommitteeAppointment.objects.filter(
+                is_active=True
+            ).select_related("member__user"):
+                if (
+                    appointment.has_permission("review_applications")
+                    and appointment.member.user_id
+                ):
+                    reviewers = reviewers | User.objects.filter(
+                        pk=appointment.member.user_id
+                    )
+
             for reviewer in reviewers.distinct():
-                notify_user(reviewer, "New membership application", f"{application.full_name} submitted a membership application.", "membership", reverse("membership_applications_review"))
+                notify_user(
+                    reviewer,
+                    "New membership application",
+                    f"{application.full_name} submitted a membership application.",
+                    "membership",
+                    reverse("membership_applications_review"),
+                )
 
             messages.success(
                 request,
@@ -534,6 +553,7 @@ def membership_application(request):
             )
 
             return redirect("membership_application_submitted")
+
     else:
         form = MembershipApplicationForm(
             initial={
@@ -992,9 +1012,25 @@ def update_task_status(request, pk):
 # ============================================================
 # MEMBER AND COMMITTEE DASHBOARD
 # ============================================================
-
 @login_required(login_url="login")
 def dashboard(request):
+    member = get_member_for_user(request.user)
+    has_access = has_membership_access(member)
+
+    is_site_admin = (
+        request.user.is_staff or request.user.is_superuser
+    )
+
+    # Only approved members and technical administrators
+    # can access the private dashboard.
+    if not has_access and not is_site_admin:
+        messages.info(
+            request,
+            "The private dashboard is available to approved members. "
+            "You can explore the public website and apply for membership.",
+        )
+        return redirect("root_homepage")
+
     upcoming_events = Event.objects.filter(
         is_published=True,
         status="upcoming",
@@ -1008,9 +1044,6 @@ def dashboard(request):
         applicant=request.user,
     ).first()
 
-    member = get_member_for_user(request.user)
-    has_access = has_membership_access(member)
-
     appointment = None
 
     if has_access:
@@ -1018,10 +1051,6 @@ def dashboard(request):
             member=member,
             is_active=True,
         ).first()
-
-    is_site_admin = (
-        request.user.is_staff or request.user.is_superuser
-    )
 
     # Technical administrators can access all existing management areas.
     if is_site_admin:
@@ -1064,12 +1093,24 @@ def dashboard(request):
             "can_manage_tasks": (
                 appointment.position in authorised_task_positions
             ),
-            "can_manage_committee": appointment.has_permission("manage_committee"),
-            "can_manage_gallery": appointment.has_permission("manage_gallery"),
-            "can_manage_auditions": appointment.has_permission("manage_auditions"),
-            "can_review_auditions": appointment.has_permission("review_auditions"),
-            "can_manage_announcements": appointment.has_permission("manage_announcements"),
-            "can_view_activity_log": appointment.has_permission("view_activity_log"),
+            "can_manage_committee": appointment.has_permission(
+                "manage_committee"
+            ),
+            "can_manage_gallery": appointment.has_permission(
+                "manage_gallery"
+            ),
+            "can_manage_auditions": appointment.has_permission(
+                "manage_auditions"
+            ),
+            "can_review_auditions": appointment.has_permission(
+                "review_auditions"
+            ),
+            "can_manage_announcements": appointment.has_permission(
+                "manage_announcements"
+            ),
+            "can_view_activity_log": appointment.has_permission(
+                "view_activity_log"
+            ),
         }
 
     else:
@@ -1106,16 +1147,38 @@ def dashboard(request):
         "is_committee_member": appointment is not None,
         "is_site_admin": is_site_admin,
         "recent_announcements": Announcement.objects.filter(
-            is_published=True, publish_at__lte=timezone.now()
-        ).filter(Q(expires_at__isnull=True) | Q(expires_at__gte=timezone.now())).order_by("-is_pinned", "-publish_at")[:4],
+            is_published=True,
+            publish_at__lte=timezone.now(),
+        ).filter(
+            Q(expires_at__isnull=True)
+            | Q(expires_at__gte=timezone.now())
+        ).order_by(
+            "-is_pinned",
+            "-publish_at",
+        )[:4],
         "open_auditions": Audition.objects.filter(
             is_published=True,
             audition_date__gte=timezone.localdate(),
         ).order_by("audition_date")[:4],
-        "unread_notification_count": Notification.objects.filter(recipient=request.user, read_at__isnull=True).count(),
-        "latest_notifications": Notification.objects.filter(recipient=request.user)[:5],
-        "has_open_committee_application": bool(member and CommitteeApplication.objects.filter(member=member, status__in=["pending", "shortlisted"]).exists()),
-        "my_committee_applications": CommitteeApplication.objects.filter(member=member) if member else CommitteeApplication.objects.none(),
+        "unread_notification_count": Notification.objects.filter(
+            recipient=request.user,
+            read_at__isnull=True,
+        ).count(),
+        "latest_notifications": Notification.objects.filter(
+            recipient=request.user
+        )[:5],
+        "has_open_committee_application": bool(
+            member
+            and CommitteeApplication.objects.filter(
+                member=member,
+                status__in=["pending", "shortlisted"],
+            ).exists()
+        ),
+        "my_committee_applications": (
+            CommitteeApplication.objects.filter(member=member)
+            if member
+            else CommitteeApplication.objects.none()
+        ),
         **permissions,
     }
 

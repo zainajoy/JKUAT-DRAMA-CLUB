@@ -15,16 +15,30 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 
+
 from django.contrib import admin
+from django.contrib.auth import views as auth_views
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
 from dramaapp import views
 
+
 urlpatterns = [
-    # Public homepage
-    path("", views.homepage, name="root_homepage"),
+    # First page: login, with a link to registration
+    path(
+        "",
+        auth_views.LoginView.as_view(
+            template_name="dramaapp/login.html",
+            next_page="root_homepage",
+            redirect_authenticated_user=True,
+        ),
+        name="landing",
+    ),
+
+    # Public theatre website
+    path("website/", views.homepage, name="root_homepage"),
 
     # Django administration
     path("admin/", admin.site.urls),

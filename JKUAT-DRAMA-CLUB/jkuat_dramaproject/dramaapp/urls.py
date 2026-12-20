@@ -74,18 +74,22 @@ urlpatterns = [
     path("profile/", views.profile, name="profile"),
 
     # AUTHENTICATION
+ 
     path(
-        "login/",
-        auth_views.LoginView.as_view(
-            template_name="dramaapp/login.html"
-        ),
-        name="login",
+    "login/",
+    auth_views.LoginView.as_view(
+        template_name="dramaapp/login.html",
+        next_page="root_homepage",
+        redirect_authenticated_user=True,
     ),
+    name="login",
+    ),
+
     path("signup", views.signup, name="signup"),
     path(
-        "logout",
-        auth_views.LogoutView.as_view(next_page="login"),
-        name="logout",
+    "logout/",
+    auth_views.LogoutView.as_view(next_page="landing"),
+    name="logout",
     ),
     path("password-reset/", auth_views.PasswordResetView.as_view(
         template_name="dramaapp/password_reset_form.html",
