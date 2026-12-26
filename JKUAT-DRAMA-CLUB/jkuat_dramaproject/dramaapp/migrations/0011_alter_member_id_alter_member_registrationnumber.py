@@ -13,13 +13,19 @@ class Migration(migrations.Migration):
             database_operations=[
                 migrations.RunSQL(
                     sql="""
-                        ALTER TABLE dramaapp_member
-                        DROP CONSTRAINT dramaapp_member_pke;
-
-                        ALTER TABLE dramaapp_member
+                        ALTER TABLE public.dramaapp_member
+                        DROP CONSTRAINT IF EXISTS dramaapp_member_pke;
+                    """
+                ),
+                migrations.RunSQL(
+                    sql="""
+                        ALTER TABLE public.dramaapp_member
                         ALTER COLUMN registrationnumber DROP NOT NULL;
-
-                        ALTER TABLE dramaapp_member
+                    """
+                ),
+                migrations.RunSQL(
+                    sql="""
+                        ALTER TABLE public.dramaapp_member
                         ADD CONSTRAINT dramaapp_member_registrationnumber_key
                         UNIQUE (registrationnumber);
                     """
@@ -38,7 +44,6 @@ class Migration(migrations.Migration):
                 ),
             ],
         ),
-
         migrations.AlterField(
             model_name="member",
             name="id",
@@ -48,3 +53,4 @@ class Migration(migrations.Migration):
             ),
         ),
     ]
+
