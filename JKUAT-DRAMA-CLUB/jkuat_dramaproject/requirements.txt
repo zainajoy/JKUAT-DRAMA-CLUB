@@ -5,3 +5,6 @@ Pillow>=11,<14
 gunicorn>=23,<26
 dj-database-url>=2.3,<4
 psycopg[binary]>=3.2,<4
+
+
+django-cloudinary-storage==0.4.1
